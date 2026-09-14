@@ -1,0 +1,9 @@
+from Notificacao import Notificacao
+
+# Crie três subclasses: NotificacaoEmail, NotificacaoSMS e NotificacaoPush, cada uma implementando enviar de forma diferente (print descrevendo o envio).
+
+class NotificacaoSMS(Notificacao):
+
+    def enviar(self,mensagem):
+        return f"{mensagem}  enviado por SMS"
+    

@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./blocoD/exercicio4"
+    ]
+}
