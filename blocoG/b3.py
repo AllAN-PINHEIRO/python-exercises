@@ -33,5 +33,5 @@ class dicionario:
                 print("processo encerrado...")
                 break
             else:
-                print("opção invalida")
+                print("opção invalida. necessário informar um numero valido!!")
 
