@@ -1,0 +1,57 @@
+arquivo servidor
+#Crie uma API Flask com GET /status, retornando {"status": "online"}.
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+@app.route("/status", methods=["GET"])
+def status():
+    return jsonify({"status": "online"})
+
+#Crie POST /calculadora, esperando {"a": ..., "b": ..., "operacao": "soma"|"subtracao"}. Retorne o resultado, e 400 se operacao não for uma das duas opções válidas.
+
+@app.route("/status/calculadora", methods=["POST"])
+def calculadora():
+    dados = request.get_json()
+    if not dados or "a" not in dados or "b" not in dados or "operacao" not in dados:
+         return jsonify({"erro": "operação invalida"}),400
+    a = dados["a"]
+    b = dados["b"]
+    operacao = dados["operacao"]
+    if operacao == "subtracao":
+        return jsonify({"resultado": a-b})
+    elif operacao == "soma":
+        return jsonify({"resultado": a+b})
+    else:
+        return jsonify({"erro": "valores invalidos"}), 400
+       
+
+if __name__=="__main__":
+    app.run(debug=True)
+
+
+
+
+arquivo cliente
+
+def verificar_status():
+    status = requests.get(url_status)
+    dado_status = status.json()
+    print(dado_status, status.status_code)
+
+def calcula_soma():
+    requisicao = requests.post(url_calculo, json=({"a": 2, "b": 4, "operacao": "soma"}))
+    print(requisicao.json(),requisicao.status_code)
+
+def calcula_subtracao():
+    requisicao = requests.post(url_calculo, json=({"a": 2, "b": 4, "operacao": "subtracao"}))
+    print(requisicao.json())
+
+def calcula_invalido():
+    requisicao = requests.post(url_calculo, json=({"a": 2, "b": 4, "operacao": "multiplicacao"}))
+    print(requisicao.json())
+
+verificar_status()
+calcula_soma()
+calcula_subtracao()
+calcula_invalido()
