@@ -3367,3 +3367,480 @@ if __name__=="__main__":
 
 ---
 
+## Ficheiro: `.\projeto\API.py`
+
+```python
+from flask import Flask, jsonify, request
+from Proposta import Proposta, StatusProposta
+from Pacote import Pacote # Não esqueça de importar a classe Pacote
+
+app = Flask(__name__)
+
+@app.route("/proposta", methods=["GET"])
+def listar_proposta():
+    proposta = Proposta()
+    lista_proposta = proposta.listar_propostas()
+    return jsonify(lista_proposta)
+
+@app.route("/inserir_proposta", methods=["POST"])
+def inserir_proposta_rota():
+    dados = request.get_json()
+    
+    
+    if not all(k in dados for k in ("id_cliente", "id_pacote", "data")):
+        return jsonify({"erro": "Os campos 'id_cliente', 'id_pacote' e 'data' são obrigatórios."}), 400
+
+    proposta = Proposta()
+    try:
+        proposta.criar_proposta(dados)
+        return jsonify({"mensagem": "criada com sucesso!"}), 201
+    except ValueError as e:
+        return jsonify({"erro": str(e)}), 400
+
+@app.route("/mudar_status/<int:id_proposta>", methods=["PUT"])
+def alterar_status(id_proposta):
+    dados = request.get_json()
+    novo_status = dados.get("status")
+    if novo_status is None:
+        return jsonify({"Erro": "numero do status é obrigatorio"}), 400
+
+    proposta = Proposta()
+
+    try:
+        status_enum = StatusProposta(novo_status)
+        proposta.alterar_status(status_enum, id_proposta)
+        return jsonify({"mensagem": f"Status da proposta {id_proposta} sucesso!"}), 200
+    except ValueError as erro:
+        return jsonify({"erro": str(erro)}), 400
+
+
+@app.route("/pacote", methods=["POST"])
+def criar_pacote_rota():
+    dados = request.get_json()
+
+    if not all(k in dados for k in ("nome", "descricao", "preco_base")):
+        return jsonify({"erro": "Os campos 'nome', 'descricao' e 'preco_base' são obrigatórios."}), 400
+        
+    pacote = Pacote(nome=dados["nome"], descricao=dados["descricao"], preco_base=dados["preco_base"])
+    res = pacote.criar_pacote()
+    
+    if res:
+        return jsonify({"mensagem": "Pacote criado com sucesso!"}), 201
+    return jsonify({"erro": "Falha interna ao criar pacote."}), 500
+
+@app.route("/pacote/<int:id_pacote>", methods=["PUT", "PATCH"])
+def editar_pacote_rota(id_pacote):
+    dados = request.get_json()
+    
+    
+    pacote = Pacote(nome=None, descricao=None, preco_base=None)
+    sucesso = pacote.editar_pacote(id_pacote, dados)
+    
+    if sucesso:
+        return jsonify({"mensagem": f"Pacote {id_pacote} atualizado com sucesso!"}), 200
+    return jsonify({"erro": "Falha ao atualizar pacote ou pacote não encontrado no sistema."}), 400
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
+## Ficheiro: `.\projeto\Cliente.py`
+
+```python
+class Cliente:
+
+    def __init__ (self,nome,email,telefone):
+        self.nome = nome
+        self.email = email
+        self.telefone = telefone
+```
+
+---
+
+## Ficheiro: `.\projeto\DataBase.py`
+
+```python
+import sqlite3
+
+
+class Database:
+
+    def __init__(self):
+        self.conexao = sqlite3.connect("database.db")
+        self.cursor =self. conexao.cursor()
+        self.cursor.execute("PRAGMA foreign_keys = ON")
+
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS clientes (
+        id INTEGER PRIMARY KEY,
+        nome VARCHAR(45),
+        email VARCHAR(45) UNIQUE,
+        telefone VARCHAR(11)
+        )"""
+        )
+
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS pacote (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome VARCHAR(25),
+        descricao VARCHAR(45),
+        preco_base REAL
+        )""")
+
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS proposta (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id_cliente INTEGER,
+        status INTEGER,
+        data DATETIME,
+        FOREIGN KEY (id_cliente) REFERENCES clientes (id)
+        )""")
+
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS proposta_pacote(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        proposta_conjunta INTEGER,
+        id_proposta INTEGER,
+        id_pacote INTEGER,
+        FOREIGN KEY(id_proposta) REFERENCES proposta(id),
+        FOREIGN KEY(id_pacote) REFERENCES pacote(id))""")
+
+        self.conexao.commit()
+
+    def consultar_valor_proposta_cliente(self,id_proposta):
+        self.cursor.execute("SELECT pacote.preco_base FROM proposta_pacote INNER JOIN pacote ON proposta_pacote.id_pacote = pacote.id WHERE proposta_pacote.id_proposta = ?", (id_proposta,))
+        res = self.cursor.fetchall()
+        return res
+
+    def salvar_status(self, novo_status, id_proposta):
+        self.cursor.execute("UPDATE proposta SET status = ? WHERE id = ? ", (novo_status, id_proposta))
+        
+        if self.cursor.rowcount == 0:
+            raise ValueError(f"Proposta {id_proposta} não encontrada ou já cancelada.")
+
+        self.conexao.commit()
+        return True
+
+    def listar_propostas(self, id_proposta=None):
+        if id_proposta is not None:
+            self.cursor.execute("SELECT * FROM proposta WHERE id = ?",(id_proposta,))
+            res = self.cursor.fetchall()
+            return res
+        else:
+            self.cursor.execute("SELECT * FROM proposta")
+            res = self.cursor.fetchall()
+            return res
+
+    def criar_proposta(self, id_cliente, id_pacote, status, data):
+        try:
+           
+            self.cursor.execute(
+                "INSERT INTO proposta (id_cliente, status, data) VALUES (?, ?, ?)",
+                (id_cliente, status, data)
+            )
+            id_nova_proposta = self.cursor.lastrowid
+            self.cursor.execute(
+                "INSERT INTO proposta_pacote (id_proposta, id_pacote) VALUES (?, ?)", 
+                (id_nova_proposta, id_pacote)
+            )
+            self.conexao.commit()
+            return True
+        except Exception:
+            self.conexao.rollback()
+            return False
+
+    def criar_pacote(self,nome, descricao, preco_base):
+        try:
+            self.cursor.execute("INSERT INTO pacote (nome,descricao,preco_base) VALUES (?,?,?) ",(nome,descricao,preco_base))
+            self.conexao.commit()
+            return True
+        except Exception:
+            self.conexao.rollback()
+            return False
+
+    def editar_pacote(self, id_pacote, dados_novos):
+        try:
+            self.cursor.execute("SELECT nome, descricao, preco_base FROM pacote WHERE id = ?", (id_pacote,))
+            pacote_atual = self.cursor.fetchone()
+            
+        
+            if not pacote_atual:
+                print(f"Pacote {id_pacote} não encontrado.")
+                return False
+                
+            nome_atual, desc_atual, preco_atual = pacote_atual
+
+           
+            
+            nome_final = dados_novos.get("nome", nome_atual)
+            desc_final = dados_novos.get("descricao", desc_atual)
+            preco_final = dados_novos.get("preco_base", preco_atual)
+
+
+            self.cursor.execute("""UPDATE pacote SET nome = ?, descricao = ?, preco_base = ? WHERE id = ?""", (nome_final, desc_final, preco_final, id_pacote))
+            self.conexao.commit()
+            return True
+            
+        except Exception as e:
+            self.conexao.rollback()
+            print(f"Erro ao editar pacote parcial: {e}")
+            return False
+```
+
+---
+
+## Ficheiro: `.\projeto\Pacote.py`
+
+```python
+from DataBase import Database
+class Pacote:
+
+    def __init__(self,nome, descricao, preco_base):
+        self.nome = nome
+        self.descricao = descricao
+        self.preco_base = preco_base
+        self.db = Database()
+
+    def criar_pacote(self):
+        res = self.db.criar_pacote(self.nome, self.descricao, self.preco_base)
+        return res
+
+    def editar_pacote(self, id_pacote, dados_novos):
+        res = self.db.editar_pacote(id_pacote, dados_novos)
+        return res
+
+
+```
+
+---
+
+## Ficheiro: `.\projeto\Proposta.py`
+
+```python
+from enum import Enum
+from DataBase import Database
+
+class StatusProposta(Enum):
+    RASCUNHO = 0
+    ENVIADO = 1
+    CONFIRMADO = 2
+    CANCELADO = 3
+
+
+class Proposta:
+
+    def __init__(self, status: StatusProposta = StatusProposta.RASCUNHO, data=None):
+        self.status = status 
+        self.data = data
+        self.db = Database()
+    
+    def calcular_valor_total_proposta(self,id_proposta):
+        lista_pacote = self.db.consultar_valor_proposta_cliente(id_proposta)
+        total_proposta = sum(item[0] for item in lista_pacote)
+        return total_proposta
+    
+    def alterar_status(self, novo_status, id_proposta):
+            busca = self.db.listar_propostas(id_proposta)
+            if not busca:
+                raise ValueError(f"A proposta ID {id_proposta} não foi encontrada no banco.")
+                
+           
+            status_atual = busca[0][2] 
+            
+            if status_atual == StatusProposta.CANCELADO.value:
+                raise ValueError("Um evento cancelado não pode ter seu status alterado")
+            else:
+                self.status = novo_status
+                
+                res = self.db.salvar_status(self.status.value, id_proposta)
+                return res
+       
+    def listar_propostas(self,id_proposta=None):
+        return self.db.listar_propostas(id_proposta)
+   
+    def criar_proposta(self, dados):
+        campos_obrigatorios = ["id_cliente", "id_pacote", "data"]
+        for campo in campos_obrigatorios:
+            if campo not in dados:
+                raise ValueError(f"O campo '{campo}' é obrigatório para criar a proposta.")
+
+        resultado = self.db.criar_proposta(
+            dados["id_cliente"], 
+            dados["id_pacote"],
+            self.status.value, 
+            dados["data"]
+        )
+        return resultado
+```
+
+---
+
+## Ficheiro: `.\projeto\requisicao.py`
+
+```python
+import requests
+
+class RequisicaoAPI:
+    def __init__(self, url_base="http://127.0.0.1:5000"):
+        self.url_base = url_base
+
+    def listar_propostas(self):
+        url_completa = f"{self.url_base}/proposta"
+        
+        try:
+            resposta = requests.get(url_completa, timeout=5)
+            
+            if resposta.status_code == 200:
+                dados = resposta.json()
+                print(dados)
+                return dados
+            else:
+                print(f"Erro ao tentar listar as propostas. Status: {resposta.status_code}")
+                return None
+                
+        except requests.exceptions.RequestException as erro:
+            print(f"Falha na conexão com o servidor: {erro}")
+            return None
+
+    def inserir_proposta(self):
+        url_completa = f"{self.url_base}/inserir_proposta"
+        nova_proposta = {
+            "id_cliente": 1, 
+            "id_pacote": 2,
+            "data": "2026/10/11"
+        }
+        resposta = requests.post(url_completa, json=nova_proposta)
+        print(f"Status: {resposta.status_code}")
+        return resposta.json()
+
+    def alterar_status(self, id_proposta, novo_status):
+        url_completa = f"{self.url_base}/mudar_status/{id_proposta}"
+        dados_atualizacao = {
+            "status": novo_status
+        }
+        resposta = requests.put(url_completa, json=dados_atualizacao)
+        if resposta.status_code == 200:
+            print("Sucesso:", resposta.json())
+        else:
+            print(f"Falha (Status {resposta.status_code}):", resposta.json())
+
+api = RequisicaoAPI()
+api.listar_propostas()
+```
+
+---
+
+## Ficheiro: `.\projeto\teste_proposta.py`
+
+```python
+import unittest
+from unittest.mock import patch
+
+from Proposta import Proposta, StatusProposta
+
+class TestProposta(unittest.TestCase):
+    
+    @patch('Proposta.Database')
+    def setUp(self, MockDatabase):
+        self.mock_db = MockDatabase.return_value
+        self.proposta = Proposta()
+
+    def test_calcular_valor_total_proposta(self):
+        self.mock_db.consultar_valor_proposta_cliente.return_value = [(100.50,), (250.00,), (49.50,)]
+        total = self.proposta.calcular_valor_total_proposta(1)
+        self.assertEqual(total, 400.00)
+        self.mock_db.consultar_valor_proposta_cliente.assert_called_once_with(1)
+
+    def test_alterar_status_com_sucesso(self):
+     
+        self.mock_db.listar_propostas.return_value = [(101, 1, StatusProposta.RASCUNHO.value, "2026-10-01")]
+        self.mock_db.salvar_status.return_value = True
+        
+        resultado = self.proposta.alterar_status(StatusProposta.ENVIADO, 101)
+        
+        self.assertEqual(self.proposta.status, StatusProposta.ENVIADO)
+        self.assertTrue(resultado)
+      
+        self.mock_db.salvar_status.assert_called_once_with(StatusProposta.ENVIADO.value, 101)
+
+    def test_deve_levantar_erro_ao_alterar_status_cancelado(self):
+        
+        self.mock_db.listar_propostas.return_value = [(101, 1, StatusProposta.CANCELADO.value, "2026-10-01")]
+        
+        with self.assertRaises(ValueError) as context:
+             self.proposta.alterar_status(StatusProposta.ENVIADO, 101)
+             
+       
+        self.assertEqual(str(context.exception), "Um evento cancelado não pode ter seu status alterado")
+        
+       
+        self.mock_db.salvar_status.assert_not_called()
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+---
+
+## Ficheiro: `.\projeto\herdado\APIHerdada.py`
+
+```python
+from flask import Flask, jsonify, request
+import sqlite3
+
+app = Flask(__name__)
+
+def conectar():
+    conexao = sqlite3.connect("tarefas.db")
+    return conexao
+
+@app.route("/tarefas", methods=["GET"])
+def listar():
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM tarefas")
+    dados = cursor.fetchall()
+    lista = []
+    for linha in dados:
+        lista.append({"id": linha[0], "descricao": linha[1], "prioridade": linha[2]})
+    return jsonify(lista)
+
+@app.route("/tarefas", methods=["POST"])
+def criar():
+    dados = request.get_json()
+    conexao = conectar()
+    cursor = conexao.cursor()
+    descricao = dados.get("descricao")
+    prioridade = dados.get("prioridade", "normal")
+    if not descricao:
+        return jsonify({"Erro": "descrição não preenchida"}),400
+    try:
+        query = "INSERT INTO tarefas (descricao, prioridade) VALUES (?,?)",(descricao, prioridade)
+        cursor.execute(query)
+        conexao.commit()
+        return jsonify(dados), 201
+    except Exception as erro:
+        return jsonify({f"Erro:": str(erro)}),400
+
+@app.route("/tarefas/<id>", methods=["DELETE"])
+def deletar(id):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("DELETE FROM tarefas WHERE id = ?", (id))
+    conexao.commit()
+    return jsonify({"mensagem": "Tarefa removida"})
+
+@app.route("/tarefas/prioridade/<nivel>", methods=["GET"])
+def filtrar_por_prioridade(nivel):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM tarefas WHERE prioridade =  ?", (nivel))
+    dados = cursor.fetchall()
+    lista = [{"id": l[0], "descricao": l[1], "prioridade": l[2]} for l in dados]
+    return jsonify(lista)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
