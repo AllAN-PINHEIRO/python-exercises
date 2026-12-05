@@ -43,32 +43,7 @@ print(f"Pronto! Ficheiro '{arquivo_saida}' gerado com sucesso!")
 
 ---
 
-## Ficheiro: `.\modulo01\a1.py`
-
-```python
-nome = input("digite seu nome: ")
-idade = int(input ("idade"))
-
-print(f"olá {nome}, sua idade é {idade} você nasceu em {2026-idade}")
-```
-
----
-
-## Ficheiro: `.\modulo01\a2.py`
-
-```python
-#Par ou ímpar: Peça um número e diga se é par ou ímpar (use %).
-
-numero = int(input("numero: "))
-if numero % 2 == 0:
-    print("seu numero é par")
-else:
-    print("seu numero é impa")
-```
-
----
-
-## Ficheiro: `.\modulo01\a3.py`
+## Ficheiro: `.\01-fundamentos\classificador_imc.py`
 
 ```python
 #Classificador de IMC: Peça peso e altura, calcule o IMC (peso / altura**2) e diga a classificação (abaixo do peso, normal, sobrepeso, obesidade) usando if/elif/else.
@@ -89,20 +64,7 @@ else:
 
 ---
 
-## Ficheiro: `.\modulo01\a4.py`
-
-```python
-#Tabuada: Peça um número e imprima a tabuada dele de 1 a 10, usando for
-
-numero = int(input("numero: "))
-
-for i in range(1,11):
-    print(f"{numero} x {i} = {numero*i}")
-```
-
----
-
-## Ficheiro: `.\modulo01\a5.py`
+## Ficheiro: `.\01-fundamentos\contador_regressivo.py`
 
 ```python
 #Contador regressivo: Use while para contar de 10 até 1 e depois imprimir "Fogo!".
@@ -116,25 +78,7 @@ print("fogo!")
 
 ---
 
-## Ficheiro: `.\modulo01\a6.py`
-
-```python
-#Maior de uma lista: Dada a lista numeros = [4, 8, 15, 16, 23, 42], encontre e imprima o maior valor sem usar a função max() (o objetivo é treinar a lógica de comparação).
-
-lista = [4, 8, 15, 16, 23, 42]
-
-maior_numero = lista[0]
-for i in lista:
-    
-    if maior_numero < i:
-        maior_numero = i
-
-print(maior_numero)
-```
-
----
-
-## Ficheiro: `.\modulo01\a7.py`
+## Ficheiro: `.\01-fundamentos\fizzbuzz.py`
 
 ```python
 #FizzBuzz (clássico de entrevista): Para os números de 1 a 30: se for múltiplo de 3, imprima "Fizz"; se for múltiplo de 5, imprima "Buzz"; se for múltiplo de 3 e 5, imprima "FizzBuzz"; senão, imprima o número.
@@ -152,29 +96,36 @@ for i in range (1,31):
 
 ---
 
-## Ficheiro: `.\modulo01\a8.py`
+## Ficheiro: `.\01-fundamentos\idade_ano_nascimento.py`
 
 ```python
-#Função de validação de senha: Crie uma função senha_forte(senha) que retorna True se a senha tiver 8+ caracteres E pelo menos um número, False caso contrário. Teste com 3 senhas diferentes.
+nome = input("digite seu nome: ")
+idade = int(input ("idade"))
 
-def senha_forte(senha):
-    lista_senha = list(senha)
-    if len(lista_senha) >= 8:
-        validado = False
-        for i in (lista_senha):
-            if i.isnumeric():
-                validado =True
-        return validado
-    else:
-        print("precisa ter 8 digitos ou mais ")
-        return False
-
-print(senha_forte("qqqqqqqq2qq"))
+print(f"olá {nome}, sua idade é {idade} você nasceu em {2026-idade}")
 ```
 
 ---
 
-## Ficheiro: `.\modulo01\a9.py`
+## Ficheiro: `.\01-fundamentos\maior_da_lista.py`
+
+```python
+#Maior de uma lista: Dada a lista numeros = [4, 8, 15, 16, 23, 42], encontre e imprima o maior valor sem usar a função max() (o objetivo é treinar a lógica de comparação).
+
+lista = [4, 8, 15, 16, 23, 42]
+
+maior_numero = lista[0]
+for i in lista:
+    
+    if maior_numero < i:
+        maior_numero = i
+
+print(maior_numero)
+```
+
+---
+
+## Ficheiro: `.\01-fundamentos\menu_simples.py`
 
 ```python
 #Menu simples (desafio, integra tudo): Crie um programa com while True que mostra um menu:
@@ -219,7 +170,56 @@ menu()
 
 ---
 
-## Ficheiro: `.\modulo01\prova\inverter.py`
+## Ficheiro: `.\01-fundamentos\par_ou_impar.py`
+
+```python
+#Par ou ímpar: Peça um número e diga se é par ou ímpar (use %).
+
+numero = int(input("numero: "))
+if numero % 2 == 0:
+    print("seu numero é par")
+else:
+    print("seu numero é impa")
+```
+
+---
+
+## Ficheiro: `.\01-fundamentos\tabuada.py`
+
+```python
+#Tabuada: Peça um número e imprima a tabuada dele de 1 a 10, usando for
+
+numero = int(input("numero: "))
+
+for i in range(1,11):
+    print(f"{numero} x {i} = {numero*i}")
+```
+
+---
+
+## Ficheiro: `.\01-fundamentos\validacao_senha.py`
+
+```python
+#Função de validação de senha: Crie uma função senha_forte(senha) que retorna True se a senha tiver 8+ caracteres E pelo menos um número, False caso contrário. Teste com 3 senhas diferentes.
+
+def senha_forte(senha):
+    lista_senha = list(senha)
+    if len(lista_senha) >= 8:
+        validado = False
+        for i in (lista_senha):
+            if i.isnumeric():
+                validado =True
+        return validado
+    else:
+        print("precisa ter 8 digitos ou mais ")
+        return False
+
+print(senha_forte("qqqqqqqq2qq"))
+```
+
+---
+
+## Ficheiro: `.\01-fundamentos\prova\inverter.py`
 
 ```python
 #Escreva um programa que inverta uma string sem usar [::-1] nem funções prontas (use um for ou while e vá construindo o resultado).
@@ -238,7 +238,7 @@ print(f"Resultado: {texto_invertido}")
 
 ---
 
-## Ficheiro: `.\modulo01\prova\media.py`
+## Ficheiro: `.\01-fundamentos\prova\media.py`
 
 ```python
 #Escreva um programa que peça 5 notas de um aluno (uma por vez, com input), calcule a média e diga se ele foi aprovado (média >= 6).
@@ -281,7 +281,7 @@ print(adicionar_notas())
 
 ---
 
-## Ficheiro: `.\modulo01\prova\primo.py`
+## Ficheiro: `.\01-fundamentos\prova\primo.py`
 
 ```python
 #Escreva uma função eh_primo(numero) que retorna True ou False.
@@ -303,49 +303,7 @@ print(eh_primo(5))
 
 ---
 
-## Ficheiro: `.\modulo02\exercicios\b1.py`
-
-```python
-#Lista de compras: Crie uma lista vazia. Em loop, peça itens ao usuário até ele digitar "sair". Ao final, imprima a lista completa e quantos itens foram adicionados (len()).
-
-
-lista = []
-
-def adicionar_lista():
-    while True :
-        novo_item = input("digite para adicionar um novo item ou digite sair para encerrar ")
-        if novo_item != "sair":
-            lista.append(novo_item)
-        else:
-            print(F"Lista: {lista} \n Foram adicionados {len(lista)} itens")
-            break
-
-
-adicionar_lista()
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b2.py`
-
-```python
-#Remover duplicados mantendo a lógica: Dada numeros = [1, 3, 3, 5, 5, 5, 7], 
-#use um set para descobrir quantos valores únicos existem, sem usar len(set(numeros)) diretamente — primeiro converta, guarde numa variável, depois calcule o tamanho.
-
-
-numeros = [1, 3, 3, 5, 5, 5, 7]
-
-unico = set(numeros)
-valores_unicos = 0
-for i in unico:
-    valores_unicos+= 1
-
-print(f"existem {valores_unicos} na lista")
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b3.py`
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\agenda_contatos.py`
 
 ```python
 #Agenda de contatos (dicionário): Crie um dicionário vazio agenda = {}. 
@@ -386,112 +344,7 @@ menu()
 
 ---
 
-## Ficheiro: `.\modulo02\exercicios\b4.py`
-
-```python
-#Contador de palavras: Peça um texto ao usuário (input()), e usando .split() e um dicionário, conte quantas vezes cada palavra aparece — igual ao exemplo da teoria, mas você escreve do zero.
-
-texto = input()
-dicionario_de_apalavras = {}
-lista = texto.strip().split(" ")
-for i in lista :
-    if i in dicionario_de_apalavras:
-        dicionario_de_apalavras[i] += 1
-    else:
-        dicionario_de_apalavras [i] = 1 
-
-print(dicionario_de_apalavras)
-
-
-
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b5.py`
-
-```python
-#Notas de alunos (combinando estruturas): Crie um dicionário onde a chave é o nome do aluno e o valor é uma lista de notas. 
-# Ex: {"Allan": [8, 7, 9]}. Peça 3 alunos com 3 notas cada, depois imprima a média de cada um.
-
-
-adicionario_aluno = {}
-
-
-def adicionar_aluno():
-    nome_aluno = input("nome aluno: ")
-    notas_aluno = []
-    while len(notas_aluno) < 3:
-        notas_aluno.append(int(input("nota: ")))
-
-    adicionario_aluno[nome_aluno] = notas_aluno
-
-def media():
-    
-    for chave, valor in adicionario_aluno.items():
-        soma = 0
-        for i in valor:
-            soma += i
-        media = soma/len(valor)
-        print(f"aluno {chave}, media {media}")
-        
-
-
-
-def menu():
-    while True:
-        opcao = input(" 1-Adcionar alune e nota \n 2- media \n 3- encerrar")
-        if opcao == "1":
-            adicionar_aluno()
-        elif opcao == "2":
-            media()
-        elif opcao == "3":
-            break
-
-menu()
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b6.py`
-
-```python
-#Palíndromo: Escreva uma função eh_palindromo(palavra) que retorna True se a palavra é igual a ela mesma invertida (ex: "arara", "ovo").
-#Ignore maiúsculas/minúsculas e espaços (use .lower() e .replace(" ", "")).
-
-
-
-def eh_palindromo(palavra):
-    palavra_tratada = palavra.lower().replace(" ", "")
-
-    palavra_invertida =  palavra_tratada[::-1]
-    if palavra_invertida == palavra_tratada:
-        return True
-    else:
-        return False
-
-print(eh_palindromo("Arara"))
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b7.py`
-
-```python
-#Interseção de listas: Dadas duas listas de nomes de alunos matriculados em duas disciplinas diferentes, 
-# descubra quais alunos estão matriculados nas duas (dica: use set e o operador &).
-
-alunos_matematica = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio"]
-alunos_fisica = ["Carla", "Diego", "Gustavo", "Helena", "Elisa"]
-
-
-intersecao = set(alunos_matematica) & set(alunos_fisica)
-print(intersecao)
-```
-
----
-
-## Ficheiro: `.\modulo02\exercicios\b8.py`
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\cadastro_produtos.py`
 
 ```python
 #Desafio (integra tudo): Crie um "cadastro de produtos" onde cada produto é um dicionário com nome, preco e quantidade, todos guardados numa lista de dicionários. Exemplo de item: {"nome": "Mouse", "preco": 59.9, "quantidade": 3}. 
@@ -553,7 +406,154 @@ menu()
 
 ---
 
-## Ficheiro: `.\modulo02\prova\provab1.py`
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\contador_palavras.py`
+
+```python
+#Contador de palavras: Peça um texto ao usuário (input()), e usando .split() e um dicionário, conte quantas vezes cada palavra aparece — igual ao exemplo da teoria, mas você escreve do zero.
+
+texto = input()
+dicionario_de_apalavras = {}
+lista = texto.strip().split(" ")
+for i in lista :
+    if i in dicionario_de_apalavras:
+        dicionario_de_apalavras[i] += 1
+    else:
+        dicionario_de_apalavras [i] = 1 
+
+print(dicionario_de_apalavras)
+
+
+
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\intersecao_listas.py`
+
+```python
+#Interseção de listas: Dadas duas listas de nomes de alunos matriculados em duas disciplinas diferentes, 
+# descubra quais alunos estão matriculados nas duas (dica: use set e o operador &).
+
+alunos_matematica = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Fábio"]
+alunos_fisica = ["Carla", "Diego", "Gustavo", "Helena", "Elisa"]
+
+
+intersecao = set(alunos_matematica) & set(alunos_fisica)
+print(intersecao)
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\lista_de_compras.py`
+
+```python
+#Lista de compras: Crie uma lista vazia. Em loop, peça itens ao usuário até ele digitar "sair". Ao final, imprima a lista completa e quantos itens foram adicionados (len()).
+
+
+lista = []
+
+def adicionar_lista():
+    while True :
+        novo_item = input("digite para adicionar um novo item ou digite sair para encerrar ")
+        if novo_item != "sair":
+            lista.append(novo_item)
+        else:
+            print(F"Lista: {lista} \n Foram adicionados {len(lista)} itens")
+            break
+
+
+adicionar_lista()
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\notas_alunos.py`
+
+```python
+#Notas de alunos (combinando estruturas): Crie um dicionário onde a chave é o nome do aluno e o valor é uma lista de notas. 
+# Ex: {"Allan": [8, 7, 9]}. Peça 3 alunos com 3 notas cada, depois imprima a média de cada um.
+
+
+adicionario_aluno = {}
+
+
+def adicionar_aluno():
+    nome_aluno = input("nome aluno: ")
+    notas_aluno = []
+    while len(notas_aluno) < 3:
+        notas_aluno.append(int(input("nota: ")))
+
+    adicionario_aluno[nome_aluno] = notas_aluno
+
+def media():
+    
+    for chave, valor in adicionario_aluno.items():
+        soma = 0
+        for i in valor:
+            soma += i
+        media = soma/len(valor)
+        print(f"aluno {chave}, media {media}")
+        
+
+
+
+def menu():
+    while True:
+        opcao = input(" 1-Adcionar alune e nota \n 2- media \n 3- encerrar")
+        if opcao == "1":
+            adicionar_aluno()
+        elif opcao == "2":
+            media()
+        elif opcao == "3":
+            break
+
+menu()
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\palindromo.py`
+
+```python
+#Palíndromo: Escreva uma função eh_palindromo(palavra) que retorna True se a palavra é igual a ela mesma invertida (ex: "arara", "ovo").
+#Ignore maiúsculas/minúsculas e espaços (use .lower() e .replace(" ", "")).
+
+
+
+def eh_palindromo(palavra):
+    palavra_tratada = palavra.lower().replace(" ", "")
+
+    palavra_invertida =  palavra_tratada[::-1]
+    if palavra_invertida == palavra_tratada:
+        return True
+    else:
+        return False
+
+print(eh_palindromo("Arara"))
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\exercicios\remover_duplicados.py`
+
+```python
+#Remover duplicados mantendo a lógica: Dada numeros = [1, 3, 3, 5, 5, 5, 7], 
+#use um set para descobrir quantos valores únicos existem, sem usar len(set(numeros)) diretamente — primeiro converta, guarde numa variável, depois calcule o tamanho.
+
+
+numeros = [1, 3, 3, 5, 5, 5, 7]
+
+unico = set(numeros)
+valores_unicos = 0
+for i in unico:
+    valores_unicos+= 1
+
+print(f"existem {valores_unicos} na lista")
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\prova\contar_vogais.py`
 
 ```python
 #Escreva uma função contar_vogais(texto) que retorna quantas vogais existem em um texto (use um dicionário para contar cada vogal separadamente, não só o total).
@@ -582,7 +582,71 @@ print(contarVogais("texto em cima da mesa"))
 
 ---
 
-## Ficheiro: `.\modulo02\prova\provab2.py`
+## Ficheiro: `.\02-estruturas-de-dados\prova\maior_transacao.py`
+
+```python
+transacoes = [{"tipo": "estorno", "valor": -30}, {"tipo": "compra", "valor": -80}, {"tipo": "compra", "valor": -15}]
+
+
+
+
+def transa():
+    maior_valor = transacoes[0]["valor"]
+    maior_transacao = transacoes[0]
+    for i in transacoes:
+        if i["valor"] > maior_valor:
+          maior_transacao = i
+    return maior_transacao
+
+print(transa())
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\prova\remover_duplicados_prova.py`
+
+```python
+#Escreva uma função remover_duplicados(lista) que recebe uma lista e retorna uma nova lista sem valores repetidos, 
+# mantendo a ordem original (atenção: só usar set() direto perde a ordem — pense em como resolver com um for e um set auxiliar para checagem).
+
+
+def remover_duplicados(lista):
+    vistos = set()
+    nova_lista = []
+    for item in lista:
+        if item not in vistos:
+            vistos.add(item)
+            nova_lista.append(item)
+    return nova_lista
+
+lista = [2,2,1,56,66,56,3,4,1,34,4]
+print (remover_duplicados(lista))
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\prova\tem_repetido.py`
+
+```python
+#Escreva uma função tem_repetido(lista) que retorna True se algum valor aparece mais de uma vez na lista, False caso contrário. 
+#Use um set para a checagem (não use .count() nem compare a lista com ela mesma). Teste com [1, 2, 3, 4] (deve dar False) e [1, 2, 3, 2] (deve dar True).
+
+
+def tem_repetido(lista):
+    vistos = set()
+    for item in lista:
+        if item in vistos:
+            return True
+        vistos.add(item)
+    return False
+
+print(tem_repetido([1, 2, 3, 4])) 
+print(tem_repetido([1, 2, 3, 2]))  
+```
+
+---
+
+## Ficheiro: `.\02-estruturas-de-dados\prova\total_vendas.py`
 
 ```python
 #Dada a lista vendas = [{"produto": "Mouse", "valor": 50}, {"produto": "Teclado", "valor": 120}, {"produto": "Monitor", "valor": 800}], 
@@ -612,86 +676,7 @@ print(f"total de venda foi de {total_venda} \no produto de maior valor foi {prod
 
 ---
 
-## Ficheiro: `.\modulo02\prova\provab3.py`
-
-```python
-#Escreva uma função remover_duplicados(lista) que recebe uma lista e retorna uma nova lista sem valores repetidos, 
-# mantendo a ordem original (atenção: só usar set() direto perde a ordem — pense em como resolver com um for e um set auxiliar para checagem).
-
-
-def remover_duplicados(lista):
-    vistos = set()
-    nova_lista = []
-    for item in lista:
-        if item not in vistos:
-            vistos.add(item)
-            nova_lista.append(item)
-    return nova_lista
-
-lista = [2,2,1,56,66,56,3,4,1,34,4]
-print (remover_duplicados(lista))
-```
-
----
-
-## Ficheiro: `.\modulo02\prova\repescagem01.py`
-
-```python
-transacoes = [{"tipo": "estorno", "valor": -30}, {"tipo": "compra", "valor": -80}, {"tipo": "compra", "valor": -15}]
-
-
-
-
-def transa():
-    maior_valor = transacoes[0]["valor"]
-    maior_transacao = transacoes[0]
-    for i in transacoes:
-        if i["valor"] > maior_valor:
-          maior_transacao = i
-    return maior_transacao
-
-print(transa())
-```
-
----
-
-## Ficheiro: `.\modulo02\prova\repescagem02.py`
-
-```python
-#Escreva uma função tem_repetido(lista) que retorna True se algum valor aparece mais de uma vez na lista, False caso contrário. 
-#Use um set para a checagem (não use .count() nem compare a lista com ela mesma). Teste com [1, 2, 3, 4] (deve dar False) e [1, 2, 3, 2] (deve dar True).
-
-
-def tem_repetido(lista):
-    vistos = set()
-    for item in lista:
-        if item in vistos:
-            return True
-        vistos.add(item)
-    return False
-
-print(tem_repetido([1, 2, 3, 4])) 
-print(tem_repetido([1, 2, 3, 2]))  
-```
-
----
-
-## Ficheiro: `.\modulo03\exercicios\c1.py`
-
-```python
-#Função com padrão: Crie criar_pedido(item, quantidade=1) que imprime "Pedido: {quantidade}x {item}". Chame uma vez só com item, outra vez com item e quantidade.
-
-
-def criar_pedido(item, quantidade=1):
-    print (f"Pedido: {quantidade} x {item}")
-
-criar_pedido("almondegas")
-criar_pedido("pasteis", 4)
-```
-
----
-
-## Ficheiro: `.\modulo03\exercicios\c2.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\args_media.py`
 
 ```python
 #*args na prática: Crie media(*notas) que recebe qualquer quantidade de notas e retorna a média. Teste com 2 notas, depois com 5 notas.
@@ -710,7 +695,21 @@ print(media(4,6,5,8,7))
 
 ---
 
-## Ficheiro: `.\modulo03\exercicios\c3.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\escopo_variaveis.py`
+
+```python
+#Escopo: Escreva um pequeno programa que demonstre (com prints) a diferença entre uma variável local e uma global — sem usar global, resolvendo com parâmetro + retorno.
+x =2
+def demonstracao():
+    x = 0
+    return x
+
+print(f" essa é a varavel x global {x} \n e esta é a varivael x local {demonstracao()}")
+```
+
+---
+
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\kwargs_ficha.py`
 
 ```python
 #**kwargs na prática: Crie montar_ficha(**info) que recebe dados de um funcionário (nome, cargo, salário, etc — quantidade variável) e imprime tudo formatado, um por linha.
@@ -725,37 +724,22 @@ montar_ficha(nome= "Allan", funcao ="Dev junior", salario= 2000, tempo = "novo c
 
 ---
 
-## Ficheiro: `.\modulo03\exercicios\c4.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\parametro_padrao.py`
 
 ```python
-#Escopo: Escreva um pequeno programa que demonstre (com prints) a diferença entre uma variável local e uma global — sem usar global, resolvendo com parâmetro + retorno.
-x =2
-def demonstracao():
-    x = 0
-    return x
+#Função com padrão: Crie criar_pedido(item, quantidade=1) que imprime "Pedido: {quantidade}x {item}". Chame uma vez só com item, outra vez com item e quantidade.
 
-print(f" essa é a varavel x global {x} \n e esta é a varivael x local {demonstracao()}")
+
+def criar_pedido(item, quantidade=1):
+    print (f"Pedido: {quantidade} x {item}")
+
+criar_pedido("almondegas")
+criar_pedido("pasteis", 4)
 ```
 
 ---
 
-## Ficheiro: `.\modulo03\exercicios\c5.py`
-
-```python
-#Recursão — soma: Escreva uma função recursiva soma_ate(n) que soma todos os números de 1 até n (ex: soma_ate(5) = 1+2+3+4+5 = 15). Não use for/while.
-
-def soma(n):
-    if n <= 1:
-        return n
-    return n + soma(n-1)
-
-print(soma(5))
-
-```
-
----
-
-## Ficheiro: `.\modulo03\exercicios\c6.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\recursao_contagem.py`
 
 ```python
 #Recursão — contagem regressiva: Escreva uma função recursiva contagem_regressiva(n) que imprime de n até 1 e depois "Fogo!" (mesmo resultado do exercício do Módulo 1, mas agora sem while).
@@ -772,7 +756,23 @@ contagem_regressiva(5)
 
 ---
 
-## Ficheiro: `.\modulo03\exercicios\c7.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\recursao_soma.py`
+
+```python
+#Recursão — soma: Escreva uma função recursiva soma_ate(n) que soma todos os números de 1 até n (ex: soma_ate(5) = 1+2+3+4+5 = 15). Não use for/while.
+
+def soma(n):
+    if n <= 1:
+        return n
+    return n + soma(n-1)
+
+print(soma(5))
+
+```
+
+---
+
+## Ficheiro: `.\03-funcoes-e-modularizacao\exercicios\recursao_vs_iteracao.py`
 
 ```python
 #Recursão vs Iteração: Escreva o fatorial(n) das duas formas — uma recursiva, outra com for/while — e confirme que os resultados batem para fatorial(6)
@@ -795,7 +795,7 @@ print(fatorial_iterativo(6))
 
 ---
 
-## Ficheiro: `.\modulo03\modulacao\main.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\modulacao\main.py`
 
 ```python
 import validadores
@@ -825,7 +825,7 @@ else:
 
 ---
 
-## Ficheiro: `.\modulo03\modulacao\validadores.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\modulacao\validadores.py`
 
 ```python
 def senha_forte(senha):
@@ -871,7 +871,7 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\modulo03\prova\main.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\prova\main.py`
 
 ```python
 from matematica import eh_primo
@@ -883,7 +883,7 @@ for numero in range(1, 51):
 
 ---
 
-## Ficheiro: `.\modulo03\prova\matematica.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\prova\matematica.py`
 
 ```python
 #Crie dois arquivos: matematica.py com uma função eh_primo(numero), e main.py que importa essa função e a usa para imprimir todos os números primos entre 1 e 50.
@@ -899,7 +899,7 @@ def eh_primo(numero):
 
 ---
 
-## Ficheiro: `.\modulo03\prova\poterncia.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\prova\potencia.py`
 
 ```python
 def potenciacao(base, expoente):
@@ -913,7 +913,7 @@ print(potenciacao(2,4))
 
 ---
 
-## Ficheiro: `.\modulo03\prova\soma_pares.py`
+## Ficheiro: `.\03-funcoes-e-modularizacao\prova\soma_pares.py`
 
 ```python
 #Escreva uma função soma_pares(*numeros) que recebe uma quantidade variável de números e retorna a soma apenas dos valores pares.
@@ -930,7 +930,7 @@ print(soma_pares(2,3,4,1,2,6,2,3,3))
 
 ---
 
-## Ficheiro: `.\modulo04\exercicio4\classeSimples.py`
+## Ficheiro: `.\04-poo\classes-basico\classeSimples.py`
 
 ```python
 #Classe simples: Crie uma classe Pessoa com __init__ recebendo nome e idade. Crie dois objetos diferentes e imprima os atributos de cada um, confirmando que são independentes.
@@ -961,7 +961,7 @@ print(pessoa1)
 
 ---
 
-## Ficheiro: `.\modulo04\exercicio4\ContaBancaria.py`
+## Ficheiro: `.\04-poo\classes-basico\ContaBancaria.py`
 
 ```python
 #Classe com lógica de negócio: Crie uma classe ContaBancaria (pode usar como base o exemplo da teoria) com depositar, sacar e consultar_saldo, usando _saldo como atributo protegido por convenção. Teste tentando sacar mais do que o saldo disponível.
@@ -998,7 +998,7 @@ conta1.sacar(150)
 
 ---
 
-## Ficheiro: `.\modulo04\exercicio4\Produto.py`
+## Ficheiro: `.\04-poo\classes-basico\Produto.py`
 
 ```python
 #Classe Produto (retomando o Módulo 2): Crie uma classe Produto com nome, preco, quantidade, e métodos valor_total_em_estoque() e repor_estoque(quantidade). 
@@ -1088,7 +1088,7 @@ if valorcompra > 1000:
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\01\Carro.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\01-veiculos\Carro.py`
 
 ```python
 from Veiculo import Veiculo
@@ -1111,7 +1111,7 @@ class Carro(Veiculo):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\01\Garagem.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\01-veiculos\Garagem.py`
 
 ```python
 from Carro import Carro
@@ -1147,7 +1147,7 @@ minha_garagem.imprimir_veiculos()
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\01\Moto.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\01-veiculos\Moto.py`
 
 ```python
 from Veiculo import Veiculo
@@ -1161,7 +1161,7 @@ class Moto(Veiculo):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\01\Veiculo.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\01-veiculos\Veiculo.py`
 
 ```python
 #Herança básica: Crie uma classe Veiculo com marca, modelo e um método descricao() que retorna uma string com os dois. 
@@ -1189,7 +1189,7 @@ class Veiculo:
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\02\Funcionario.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\02-funcionario\Funcionario.py`
 
 ```python
 #Herança com lógica própria: Crie uma classe Funcionario com nome e salario_base, e um método calcular_salario() que simplesmente retorna salario_base. 
@@ -1209,7 +1209,7 @@ class Funcionario:
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\02\Gerente.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\02-funcionario\Gerente.py`
 
 ```python
 from Funcionario import Funcionario
@@ -1229,7 +1229,7 @@ print(gerente.calcular_salario())
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\03\CartaoCredito.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\03-abstracao-pagamentos\CartaoCredito.py`
 
 ```python
 from Pagamentos import MetodoPagamento
@@ -1252,7 +1252,7 @@ print(pagamento1.processar())
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\03\Pagamentos.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\03-abstracao-pagamentos\Pagamentos.py`
 
 ```python
 #Abstração: Crie uma classe abstrata MetodoPagamento com um método abstrato processar(valor). 
@@ -1273,7 +1273,7 @@ class MetodoPagamento(ABC):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\03\Pix.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\03-abstracao-pagamentos\Pix.py`
 
 ```python
 from Pagamentos import MetodoPagamento
@@ -1295,7 +1295,7 @@ print(pagamento1.processar())
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\04\Estagiario.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\04-polimorfismo-salarios\Estagiario.py`
 
 ```python
 from Funcionario import Funcionario
@@ -1315,7 +1315,7 @@ class Estagiario(Funcionario):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\04\Funcionario.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\04-polimorfismo-salarios\Funcionario.py`
 
 ```python
 #Desafio (integra tudo): Crie uma classe abstrata Funcionario com atributos nome e salario_base, e um método abstrato calcular_salario(). 
@@ -1337,7 +1337,7 @@ class Funcionario(ABC):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\04\Gerente.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\04-polimorfismo-salarios\Gerente.py`
 
 ```python
 from Funcionario import Funcionario
@@ -1356,7 +1356,7 @@ class Gerente(Funcionario):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\04\salariosFuncionarios.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\04-polimorfismo-salarios\salariosFuncionarios.py`
 
 ```python
 from Gerente import Gerente
@@ -1392,7 +1392,7 @@ lista.imprimir_salarios()
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\04\Vendedor.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\04-polimorfismo-salarios\Vendedor.py`
 
 ```python
 from Funcionario import Funcionario
@@ -1412,7 +1412,7 @@ class Vendedor(Funcionario):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\ContaBancaria.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\ContaBancaria.py`
 
 ```python
 #Classe com lógica de negócio: Crie uma classe ContaBancaria (pode usar como base o exemplo da teoria) com depositar, sacar e consultar_saldo, usando _saldo como atributo protegido por convenção. Teste tentando sacar mais do que o saldo disponível.
@@ -1449,7 +1449,7 @@ print(conta1.consultar_saldo())
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\ContaPoupanca.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\ContaPoupanca.py`
 
 ```python
 #Crie uma classe ContaBancaria (pode reaproveitar a lógica do Módulo 4) e uma subclasse ContaPoupanca que sobrescreve o método de depósito para, 
@@ -1472,7 +1472,7 @@ print(contapoupanca1.consultar_saldo())
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\EnvioNotificacao.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\EnvioNotificacao.py`
 
 ```python
 from NotificacaoEmail import NotificacaoEmail
@@ -1499,7 +1499,7 @@ gerenciador.enviando(mensagem)
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\Notificacao.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\Notificacao.py`
 
 ```python
 #Crie uma classe abstrata Notificacao com o método abstrato enviar(mensagem). 
@@ -1516,7 +1516,7 @@ class Notificacao(ABC):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\NotificacaoEmail.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\NotificacaoEmail.py`
 
 ```python
 from Notificacao import Notificacao
@@ -1536,7 +1536,7 @@ class NotificacaoEmail(Notificacao):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\NotificacaoPush.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\NotificacaoPush.py`
 
 ```python
 from Notificacao import Notificacao
@@ -1554,7 +1554,7 @@ class NotificacaoPush(Notificacao):
 
 ---
 
-## Ficheiro: `.\modulo04\exercicios4.1\prova\NotificacaoSMS.py`
+## Ficheiro: `.\04-poo\heranca-e-polimorfismo\prova\NotificacaoSMS.py`
 
 ```python
 from Notificacao import Notificacao
@@ -1570,7 +1570,7 @@ class NotificacaoSMS(Notificacao):
 
 ---
 
-## Ficheiro: `.\modulo04\prova\fila.py`
+## Ficheiro: `.\04-poo\prova\fila.py`
 
 ```python
 #Crie uma classe Fila que simula uma fila de atendimento (use uma lista internamente, mas encapsulada com _). 
@@ -1606,7 +1606,7 @@ print(fila1.tamanho())
 
 ---
 
-## Ficheiro: `.\modulo04\prova\Livro.py`
+## Ficheiro: `.\04-poo\prova\Livro.py`
 
 ```python
 #Crie uma classe Livro com titulo, autor, paginas_totais e paginas_lidas (iniciando em 0). 
@@ -1639,7 +1639,7 @@ print(livro1.progresso())
 
 ---
 
-## Ficheiro: `.\modulo04\prova\retangulo.py`
+## Ficheiro: `.\04-poo\prova\retangulo.py`
 
 ```python
 #Crie uma classe Retangulo com largura e altura, com métodos area() e perimetro(). 
@@ -1670,35 +1670,7 @@ print(retangulo1)
 
 ---
 
-## Ficheiro: `.\modulo05\5.py`
-
-```python
-#Refatoração para Clean Code: Pegue uma das suas próprias funções de módulos anteriores que originalmente misturava cálculo com print (por exemplo, o soma_valor_carrinho que você escreveu no Módulo 4) e 
-# reescreva aplicando o princípio de responsabilidade única — a função só calcula e retorna; um trecho separado decide o que fazer com o resultado (imprimir, comparar, etc.).
-class carrinho_de_compra:
-    def soma_valor_carrinho(self):
-        valor_total = 0
-        for i in self.lista:
-            valor_total += i.preco*i.quantidade
-
-        return valor_total
-
-
-carrinho = carrinho_de_compra()
-carrinho.adicionar_produto()
-carrinho.adicionar_produto()
-
-carrinho.remover_produto("a")
-valorcompra = carrinho.soma_valor_carrinho()
-
-if valorcompra > 1000:
-    valorcompra *= 0.90
-    print("desconto de 10zão aplicado automaticamente")
-```
-
----
-
-## Ficheiro: `.\modulo05\Asserts.py`
+## Ficheiro: `.\05-erros-e-testes\Asserts.py`
 
 ```python
 #Testes com assert: Escreva 3 funções simples (podem ser reaproveitadas de módulos anteriores: eh_primo, eh_palindromo, fatorial) e, para cada uma, 
@@ -1745,7 +1717,7 @@ assert fatorial(5) == 120
 
 ---
 
-## Ficheiro: `.\modulo05\ClasseErros.py`
+## Ficheiro: `.\05-erros-e-testes\ClasseErros.py`
 
 ```python
 #Desafio (testes com unittest): Pegue a função eh_primo do exercício anterior e escreva uma classe de teste usando unittest.TestCase, 
@@ -1785,7 +1757,7 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\modulo05\Execessaopersonalizada.py`
+## Ficheiro: `.\05-erros-e-testes\excecao_personalizada.py`
 
 ```python
 #Exceção personalizada: Crie uma classe EstoqueInsuficienteError(Exception). Escreva uma função vender(estoque_atual, quantidade_pedida) que lança essa exceção personalizada se quantidade_pedida > estoque_atual, 
@@ -1808,7 +1780,7 @@ except EstoqueInsuficienteErro as erro:
 
 ---
 
-## Ficheiro: `.\modulo05\MultiplosExececoes.py`
+## Ficheiro: `.\05-erros-e-testes\multiplas_excecoes.py`
 
 ```python
 #Múltiplos except: Escreva uma função dividir(a, b) que recebe dois números via input() e imprime o resultado da divisão. 
@@ -1836,7 +1808,7 @@ print(teste1.dividir(a,b))
 
 ---
 
-## Ficheiro: `.\modulo05\Raise.py`
+## Ficheiro: `.\05-erros-e-testes\Raise.py`
 
 ```python
 #raise com validação: Escreva uma função cadastrar_idade(idade) que lança um ValueError (com raise) se a idade for negativa ou maior que 120, e retorna a idade normalmente se for válida. 
@@ -1860,7 +1832,35 @@ except ValueError as erro:
 
 ---
 
-## Ficheiro: `.\modulo05\TratamentoBasico.py`
+## Ficheiro: `.\05-erros-e-testes\refatoracao_clean_code.py`
+
+```python
+#Refatoração para Clean Code: Pegue uma das suas próprias funções de módulos anteriores que originalmente misturava cálculo com print (por exemplo, o soma_valor_carrinho que você escreveu no Módulo 4) e 
+# reescreva aplicando o princípio de responsabilidade única — a função só calcula e retorna; um trecho separado decide o que fazer com o resultado (imprimir, comparar, etc.).
+class carrinho_de_compra:
+    def soma_valor_carrinho(self):
+        valor_total = 0
+        for i in self.lista:
+            valor_total += i.preco*i.quantidade
+
+        return valor_total
+
+
+carrinho = carrinho_de_compra()
+carrinho.adicionar_produto()
+carrinho.adicionar_produto()
+
+carrinho.remover_produto("a")
+valorcompra = carrinho.soma_valor_carrinho()
+
+if valorcompra > 1000:
+    valorcompra *= 0.90
+    print("desconto de 10zão aplicado automaticamente")
+```
+
+---
+
+## Ficheiro: `.\05-erros-e-testes\TratamentoBasico.py`
 
 ```python
 #try/except básico: Peça um número ao usuário e imprima seu quadrado. Trate o caso de o usuário digitar algo que não seja número, mostrando uma mensagem amigável em vez de deixar o programa quebrar.
@@ -1880,7 +1880,7 @@ print(teste1.quadrado("a"))
 
 ---
 
-## Ficheiro: `.\modulo05\prova\Calcular.py`
+## Ficheiro: `.\05-erros-e-testes\prova\Calcular.py`
 
 ```python
 #Escreva uma função calcular_media(notas) que recebe uma lista de notas e retorna a média — 
@@ -1910,7 +1910,7 @@ except ValueError as erro:
 
 ---
 
-## Ficheiro: `.\modulo05\prova\SenhaInvalida.py`
+## Ficheiro: `.\05-erros-e-testes\prova\SenhaInvalida.py`
 
 ```python
 #Crie uma exceção personalizada SenhaInvalidaError(Exception). 
@@ -1932,7 +1932,7 @@ except SenhaInvalidadeErro as erro:
 
 ---
 
-## Ficheiro: `.\modulo05\prova\Teste.py`
+## Ficheiro: `.\05-erros-e-testes\prova\teste_calcular_media.py`
 
 ```python
 #Escreva uma classe de teste unittest.TestCase para a função calcular_media da questão anterior, com pelo menos 3 métodos de teste (incluindo o caso da lista vazia lançando exceção — 
@@ -1962,7 +1962,25 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\modulo06\ArquivoAuesente.py`
+## Ficheiro: `.\06-arquivos-e-json\adicionar_chave_dicionario.py`
+
+```python
+nome = "hobbi"
+lista = ["leitura", "natação", "cinema"]
+pessoa = {
+    "nome": "Ana",
+    "idade": 28
+}
+
+# 1. Adicionando uma NOVA chave com uma NOVA lista
+pessoa[nome] = lista
+
+print(pessoa)
+```
+
+---
+
+## Ficheiro: `.\06-arquivos-e-json\arquivo_ausente.py`
 
 ```python
 #Tratamento de arquivo ausente: Escreva uma função ler_arquivo(caminho) que tenta ler e retornar o conteúdo de um arquivo, 
@@ -1982,7 +2000,7 @@ print(ler_arquivo(caminho="teste.txt"))
 
 ---
 
-## Ficheiro: `.\modulo06\debug01.py`
+## Ficheiro: `.\06-arquivos-e-json\debug01.py`
 
 ```python
 #"quando eu abro o sistema pela primeira vez, sem nenhuma tarefa salva ainda, ele quebra com um erro."
@@ -2019,7 +2037,7 @@ adicionar_tarefa("Estudar Python")
 
 ---
 
-## Ficheiro: `.\modulo06\EscritaELeitura.py`
+## Ficheiro: `.\06-arquivos-e-json\EscritaELeitura.py`
 
 ```python
 #Escrita e leitura básica: Crie um programa que peça 5 nomes ao usuário e salve cada um em uma linha de um arquivo nomes.txt. Depois, leia o arquivo e imprima todos os nomes, numerados (1. Nome, 2. Nome, etc.).
@@ -2056,7 +2074,7 @@ for posicao, nome in enumerate(nomes_carregados, start=1):
 
 ---
 
-## Ficheiro: `.\modulo06\Lendoson.py`
+## Ficheiro: `.\06-arquivos-e-json\lendo_json.py`
 
 ```python
 #Lendo JSON de volta: Carregue o usuario.json do exercício anterior, imprima os dados, e altere um dos valores (ex: a idade), salvando de volta no mesmo arquivo.
@@ -2086,7 +2104,7 @@ alterar_usuario(usuario)
 
 ---
 
-## Ficheiro: `.\modulo06\ListaObj.py`
+## Ficheiro: `.\06-arquivos-e-json\ListaObj.py`
 
 ```python
 #Lista de objetos em JSON: Reaproveitando a classe Produto do Módulo 4, crie 3 produtos, converta cada um para dicionário 
@@ -2121,7 +2139,7 @@ arquivoJson.salvando_produto(produto_dicionario1)
 
 ---
 
-## Ficheiro: `.\modulo06\ListaTarefas.py`
+## Ficheiro: `.\06-arquivos-e-json\ListaTarefas.py`
 
 ```python
 #CRUD simples em arquivo (desafio): Crie um pequeno sistema de "lista de tarefas" que persiste em tarefas.json. 
@@ -2216,7 +2234,7 @@ print(tarefas.carregar_tarefas())
 
 ---
 
-## Ficheiro: `.\modulo06\SalvarDicionario.py`
+## Ficheiro: `.\06-arquivos-e-json\SalvarDicionario.py`
 
 ```python
 #Salvando um dicionário como JSON: Crie um dicionário representando um usuário (nome, idade, email) 
@@ -2240,25 +2258,7 @@ salvar_usuario(usuario)
 
 ---
 
-## Ficheiro: `.\modulo06\teste.py`
-
-```python
-nome = "hobbi"
-lista = ["leitura", "natação", "cinema"]
-pessoa = {
-    "nome": "Ana",
-    "idade": 28
-}
-
-# 1. Adicionando uma NOVA chave com uma NOVA lista
-pessoa[nome] = lista
-
-print(pessoa)
-```
-
----
-
-## Ficheiro: `.\modulo06\prova\linhas.py`
+## Ficheiro: `.\06-arquivos-e-json\prova\linhas.py`
 
 ```python
 #Escreva uma função contar_linhas(caminho) que lê um arquivo de texto e retorna quantas linhas ele tem, 
@@ -2294,7 +2294,7 @@ except TratamentoDeErroArquivo as erro:
 
 ---
 
-## Ficheiro: `.\modulo06\prova\NotasAulas.py`
+## Ficheiro: `.\06-arquivos-e-json\prova\NotasAulas.py`
 
 ```python
 #Escreva um pequeno sistema de "notas de aula" que salva e carrega de um arquivo notas.json: uma função adicionar_nota(materia, nota) que guarda a nota associada à matéria 
@@ -2367,49 +2367,7 @@ except ValueError as erro:
 
 ---
 
-## Ficheiro: `.\modulo07\b1.py`
-
-```python
-#Lista de compras: Crie uma lista vazia. Em loop, peça itens ao usuário até ele digitar "sair". Ao final, imprima a lista completa e quantos itens foram adicionados (len()).
-
-
-lista = []
-
-def adicionar_lista():
-    while True :
-        novo_item = input("digite para adicionar um novo item ou digite sair para encerrar ")
-        if novo_item != "sair":
-            lista.append(novo_item)
-        else:
-            print(F"Lista: {lista} \n Foram adicionados {len(lista)} itens")
-            break
-
-
-adicionar_lista()
-```
-
----
-
-## Ficheiro: `.\modulo07\b2.py`
-
-```python
-#Remover duplicados mantendo a lógica: Dada numeros = [1, 3, 3, 5, 5, 5, 7], 
-#use um set para descobrir quantos valores únicos existem, sem usar len(set(numeros)) diretamente — primeiro converta, guarde numa variável, depois calcule o tamanho.
-
-
-numeros = [1, 3, 3, 5, 5, 5, 7]
-
-unico = set(numeros)
-valores_unicos = 0
-for i in unico:
-    valores_unicos+= 1
-
-print(f"existem {valores_unicos} na lista")
-```
-
----
-
-## Ficheiro: `.\modulo07\b3.py`
+## Ficheiro: `.\07-revisao-estruturas\agenda_contatos.py`
 
 ```python
 #self.agenda de contatos (dicionário): Crie um dicionário vazio self.agenda = {}. 
@@ -2453,7 +2411,49 @@ class dicionario:
 
 ---
 
-## Ficheiro: `.\modulo08\agregacao.py`
+## Ficheiro: `.\07-revisao-estruturas\lista_de_compras.py`
+
+```python
+#Lista de compras: Crie uma lista vazia. Em loop, peça itens ao usuário até ele digitar "sair". Ao final, imprima a lista completa e quantos itens foram adicionados (len()).
+
+
+lista = []
+
+def adicionar_lista():
+    while True :
+        novo_item = input("digite para adicionar um novo item ou digite sair para encerrar ")
+        if novo_item != "sair":
+            lista.append(novo_item)
+        else:
+            print(F"Lista: {lista} \n Foram adicionados {len(lista)} itens")
+            break
+
+
+adicionar_lista()
+```
+
+---
+
+## Ficheiro: `.\07-revisao-estruturas\valores_unicos.py`
+
+```python
+#Remover duplicados mantendo a lógica: Dada numeros = [1, 3, 3, 5, 5, 5, 7], 
+#use um set para descobrir quantos valores únicos existem, sem usar len(set(numeros)) diretamente — primeiro converta, guarde numa variável, depois calcule o tamanho.
+
+
+numeros = [1, 3, 3, 5, 5, 5, 7]
+
+unico = set(numeros)
+valores_unicos = 0
+for i in unico:
+    valores_unicos+= 1
+
+print(f"existem {valores_unicos} na lista")
+```
+
+---
+
+## Ficheiro: `.\08-banco-de-dados-sqlite\agregacao.py`
 
 ```python
 #Agregação: Usando a tabela de alunos, escreva consultas com COUNT, AVG (média de idade) e GROUP BY curso (quantos alunos por curso).
@@ -2480,7 +2480,7 @@ print(resultado)
 
 ---
 
-## Ficheiro: `.\modulo08\attEremove.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\atualizar_e_remover.py`
 
 ```python
 #Atualizando e removendo: Atualize o curso de um aluno específico (usando WHERE pelo id, nunca por outro critério que possa ter ambiguidade). Remova um aluno específico. Confirme com um SELECT * antes e depois de cada operação.
@@ -2511,7 +2511,7 @@ for linha in resultados:
 
 ---
 
-## Ficheiro: `.\modulo08\Consultas.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\Consultas.py`
 
 ```python
 #Consultas com filtro: Escreva consultas SELECT para: todos os alunos de um curso específico; alunos com idade maior que 20; os 3 alunos mais novos (ORDER BY + LIMIT).
@@ -2545,7 +2545,7 @@ cursor.close()
 
 ---
 
-## Ficheiro: `.\modulo08\Criandobanco.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\criando_banco.py`
 
 ```python
 import sqlite3
@@ -2585,7 +2585,7 @@ cursor.close()
 
 ---
 
-## Ficheiro: `.\modulo08\herdado.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\herdado.py`
 
 ```python
 #Contexto: você recebeu esta função de um sistema de login em produção, junto com um alerta de segurança informal de um colega: "acho que tem algo errado aqui, mas não sei exatamente o quê — dá uma olhada?"
@@ -2606,7 +2606,7 @@ def autenticar_usuario(email, senha):
 
 ---
 
-## Ficheiro: `.\modulo08\Join.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\Join.py`
 
 ```python
 #Duas tabelas relacionadas: Crie uma tabela matriculas com id, aluno_id (chave estrangeira referenciando alunos), e disciplina. Insira algumas matrículas. Escreva um JOIN que mostre o nome do aluno junto com a disciplina em que está matriculado.
@@ -2640,7 +2640,7 @@ print(resultado)
 
 ---
 
-## Ficheiro: `.\modulo08\desafio\bd.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\desafio\bd.py`
 
 ```python
 #Integração com Python (desafio): Escreva um pequeno sistema em Python (usando sqlite3) que simula um cadastro de clientes: funções adicionar_cliente(nome, email), 
@@ -2689,7 +2689,7 @@ class banco_dados:
 
 ---
 
-## Ficheiro: `.\modulo08\desafio\Cadastro.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\desafio\Cadastro.py`
 
 ```python
 #Integração com Python (desafio): Escreva um pequeno sistema em Python (usando sqlite3) que simula um cadastro de clientes: funções adicionar_cliente(nome, email), 
@@ -2730,7 +2730,7 @@ for cliente in todos_clientes:
 
 ---
 
-## Ficheiro: `.\modulo08\prova\bd.py`
+## Ficheiro: `.\08-banco-de-dados-sqlite\prova\bd.py`
 
 ```python
 #Crie duas tabelas relacionadas, autores (id, nome) e livros (id, titulo, autor_id). Insira 3 autores e pelo menos 5 livros distribuídos entre eles. Escreva um JOIN que liste todos os livros com o nome do autor correspondente.
@@ -2817,70 +2817,7 @@ print(banco.buscar_livros_por_autor("J.R.R. Tolkien"))
 
 ---
 
-## Ficheiro: `.\modulo09\01.py`
-
-```python
-#Primeira API própria: Crie uma API Flask simples com um endpoint GET /saudacao/<nome> que retorna {"mensagem": f"Olá, {nome}!"}. Rode o servidor e teste acessando pelo navegador.
-
-from flask import Flask, jsonify, request
-
-app = Flask(__name__)
-
-
-@app.route("/saudacao/<string:nome>", methods=["GET"])
-def saudacao(nome):
-    return jsonify({"mensagem": f"Olá, {nome}"})
-
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
-```
-
----
-
-## Ficheiro: `.\modulo09\02.py`
-
-```python
-#Tratando erro de requisição: Tente fazer um GET numa URL que não existe (ex: https://jsonplaceholder.typicode.com/isso-nao-existe) 
-# e trate o caso usando try/except/raise_for_status(), mostrando uma mensagem amigável em vez de deixar o programa quebrar.
-
-import requests
-
-
-try:
-    resposta = requests.get("https://jsonplaceholder.typicode.com/isso-nao-existe", timeout=5)
-    resposta.raise_for_status()
-    dados = resposta.json()
-except requests.exceptions.Timeout:
-    print("API demorou a responder")
-except requests.exceptions.ConnectionError:
-    print("não foi possivel conectar a API")
-except requests.exceptions.HTTPError as erro:
-    print(f" API retornou um erro: {erro}")
-```
-
----
-
-## Ficheiro: `.\modulo09\03.py`
-
-```python
-#Primeiro consumo de API: Use requests para fazer um GET na API pública gratuita https://jsonplaceholder.typicode.com/users (não exige nenhuma chave de acesso). Imprima o nome e o e-mail de cada usuário retornado.
-
-import requests
-
-resposta = requests.get("https://jsonplaceholder.typicode.com/users")
-
-print(resposta.status_code)
-dados = resposta.json()
-
-for user in dados:
-    print(user["name"], user["email"])
-```
-
----
-
-## Ficheiro: `.\modulo09\04.py`
+## Ficheiro: `.\09-cliente-servidor-flask\api_crud_tarefas.py`
 
 ```python
 #CRUD completo com Flask: Crie uma API para gerenciar uma lista de tarefas (pode reaproveitar a lógica do Módulo 6), 
@@ -2942,7 +2879,57 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\modulo09\05.py`
+## Ficheiro: `.\09-cliente-servidor-flask\api_saudacao.py`
+
+```python
+#Primeira API própria: Crie uma API Flask simples com um endpoint GET /saudacao/<nome> que retorna {"mensagem": f"Olá, {nome}!"}. Rode o servidor e teste acessando pelo navegador.
+
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+
+@app.route("/saudacao/<string:nome>", methods=["GET"])
+def saudacao(nome):
+    return jsonify({"mensagem": f"Olá, {nome}"})
+
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\api_tarefas_post.py`
+
+```python
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+tarefas = []
+
+@app.route("/tarefas", methods=["POST"])
+def criar_tarefa():
+    dados = request.get_json()
+    dados.raise_for_status()
+    try:
+        nova_tarefa = {
+            "id": len(tarefas) + 1,
+            "descricao": dados,
+            "concluida": False
+        }
+        tarefas.append(nova_tarefa)
+    except :
+        print("dados faltantes")
+
+        
+    return jsonify(nova_tarefa), 201
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\cliente_consome_crud.py`
 
 ```python
 #Com a API do exercício 4 rodando, escreva um script Python separado que usa requests para: 
@@ -2972,7 +2959,25 @@ class COnsumindoAPI:
 
 ---
 
-## Ficheiro: `.\modulo09\criando.py`
+## Ficheiro: `.\09-cliente-servidor-flask\consumo_api_users.py`
+
+```python
+#Primeiro consumo de API: Use requests para fazer um GET na API pública gratuita https://jsonplaceholder.typicode.com/users (não exige nenhuma chave de acesso). Imprima o nome e o e-mail de cada usuário retornado.
+
+import requests
+
+resposta = requests.get("https://jsonplaceholder.typicode.com/users")
+
+print(resposta.status_code)
+dados = resposta.json()
+
+for user in dados:
+    print(user["name"], user["email"])
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\criando_banco_tarefas.py`
 
 ```python
 import sqlite3
@@ -2997,185 +3002,30 @@ print(resultado)
 
 ---
 
-## Ficheiro: `.\modulo09\o7.py`
+## Ficheiro: `.\09-cliente-servidor-flask\erro_requisicao.py`
 
 ```python
-from flask import Flask, jsonify, request
-
-app = Flask(__name__)
-tarefas = []
-
-@app.route("/tarefas", methods=["POST"])
-def criar_tarefa():
-    dados = request.get_json()
-    dados.raise_for_status()
-    try:
-        nova_tarefa = {
-            "id": len(tarefas) + 1,
-            "descricao": dados,
-            "concluida": False
-        }
-        tarefas.append(nova_tarefa)
-    except :
-        print("dados faltantes")
-
-        
-    return jsonify(nova_tarefa), 201
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\1-2.py`
-
-```python
-#GET numa lista, filtrando com o que você já sabe: Faça um GET em /posts (retorna 100 posts). Sem usar nada novo deste módulo, use um for normal para contar quantos posts têm userId igual a 1.
-import requests
-resposta_url = requests.get("https://jsonplaceholder.typicode.com/posts")
-dados = resposta_url.json()
-
-total = 0
-for posts in dados:
-    if posts["userId"] == 1:
-        total += 1
-print(total)
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\1-3.py`
-
-```python
-#POST simples: Envie um novo post para /posts, com {"title": "meu post", "body": "conteudo", "userId": 1}. Imprima o status_code e o corpo da resposta. 
-# (Essa API de teste não salva de verdade, mas simula a resposta como se tivesse salvo, geralmente devolvendo id: 101.)
-
-import requests
-url = "https://jsonplaceholder.typicode.com/posts"
-
-novo_post = {
-    "userId": 1,
-    "title": "meu post",
-    "body":"conteudo",
-}
-
-resposta = requests.post(url, json=novo_post)
-print(resposta.status_code)
-print(resposta.json())
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\1-4.py`
-
-```python
-#Tratando as duas categorias de erro separadamente: Escreva uma função buscar_usuario(id_usuario) que faz GET em /users/{id_usuario}, usando raise_for_status(). 
-# Capture separadamente: Timeout, ConnectionError, e HTTPError, com uma mensagem diferente para cada. Teste com um id_usuario que não existe (ex: 9999) para forçar o HTTPError.
+#Tratando erro de requisição: Tente fazer um GET numa URL que não existe (ex: https://jsonplaceholder.typicode.com/isso-nao-existe) 
+# e trate o caso usando try/except/raise_for_status(), mostrando uma mensagem amigável em vez de deixar o programa quebrar.
 
 import requests
 
-def buscar_usuario(id_usuario):
-    try:
-        resposta = requests.get(f"https://jsonplaceholder.typicode.com/users/{id_usuario}", timeout=5)
-        resposta.raise_for_status()
-        dados = resposta.json()
-        return dados
-    except requests.exceptions.HTTPError as erro:
-       #poderia vim uma mensagem personalizada aqui mas como meio de boa pratico estou retornando o erro como
-       #print(f"erro ao capturar os dados, {erro}") os outro sqguem o mesmo formato
-       return erro
-    except requests.exceptions.ConnectionError as erro:
-         return erro
-    except requests.exceptions.Timeout as erro:
-        return erro
 
-    
-print(buscar_usuario(999))
+try:
+    resposta = requests.get("https://jsonplaceholder.typicode.com/isso-nao-existe", timeout=5)
+    resposta.raise_for_status()
+    dados = resposta.json()
+except requests.exceptions.Timeout:
+    print("API demorou a responder")
+except requests.exceptions.ConnectionError:
+    print("não foi possivel conectar a API")
+except requests.exceptions.HTTPError as erro:
+    print(f" API retornou um erro: {erro}")
 ```
 
 ---
 
-## Ficheiro: `.\modulo09\exercicios_extras\1-5.py`
-
-```python
-#Função reutilizável (sem classe, sem Flask): Escreva uma função listar_todos_os_comentarios_de_um_post(post_id) que faz GET em /posts/{post_id}/comments e retorna (com return, não print) só uma lista com os e-mails de quem comentou. 
-# Chame a função para 2 posts diferentes e imprima o resultado de cada chamada separadamente, fora da função.
-import requests
-
-def listar_todos_os_comentarios_de_um_post(post_id):
-    requisicao = requests.get(f"https://jsonplaceholder.typicode.com/posts/{post_id}/comments")
-    dados = requisicao.json()
-    lista_email = []
-    for comentario in dados:
-        lista_email.append(comentario["email"])
-    return lista_email
-   
-        
-
-print(listar_todos_os_comentarios_de_um_post(1))
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\1_1.py`
-
-```python
-#GET simples, com verificação de status: Faça um GET em /users/3. Antes de acessar qualquer dado, confirme que status_code == 200. Imprima nome, e-mail e cidade (address["city"]) desse usuário
-import requests
-
-url = "https://jsonplaceholder.typicode.com/users/3"
-resultado = requests.get(url)
-
-if resultado.status_code == 200:
-    dados =resultado.json()
-    print(dados["name"], dados["email"], dados["address"]["city"])
-else:
-    print("não foi possível conectar")
-
-
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\2-1.py`
-
-```python
-#Rota simples com parâmetro de URL: Crie GET /dobro/<int:numero>, retornando {"numero": numero, "resultado": numero * 2}.
-from flask import Flask, jsonify, request
-
-app = Flask(__name__)
-
-@app.route("/dobro/<int:numero>", methods=["GET"])
-def calcula_dobro(numero):
-    return jsonify({"numero": numero, "resultado": numero * 2})
-
-#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
-@app.route("/soma/<int:a>/<int:b>")
-def soma(a,b):
-    return jsonify({"resultado": a+b})
-
-if __name__ == "__main__":
-    app.run(debug=True)
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\2-2.py`
-
-```python
-#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
-
-from flask import Flask, jsonify, request
-
-app = Flask(__name__)
-
-#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
-@app.route("/soma/<int:a>/<int:b>")
-def soma(a,b):
-    return jsonify({"resultado": a+b})
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\2-3-1.py`
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\cliente_cadastro.py`
 
 ```python
 import requests
@@ -3193,37 +3043,7 @@ print("Teste Sucesso:", resposta.status_code, resposta)
 
 ---
 
-## Ficheiro: `.\modulo09\exercicios_extras\2-3.py`
-
-```python
-#POST com validação: Crie POST /cadastro, esperando um corpo {"nome": "...", "idade": ...}. 
-# Se faltar nome ou idade, responda 400 com uma mensagem clara. Se os dois vierem, responda 201 com os dados recebidos.
-
-from flask import Flask,request,jsonify
-
-app = Flask(__name__)
-cadastro = []
-
-
-@app.route("/cadastro", methods=["POST"])
-def criando_cadastro():
-    dados = request.get_json()
-    if not dados or "idade" not in dados or "nome" not in dados:
-        return jsonify({"erro":"dados faltantes ou não preenchidos"}),400
-    
-    cadastro.append(dados)
-    return jsonify(dados),201
-
-
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
-```
-
----
-
-## Ficheiro: `.\modulo09\exercicios_extras\2-4-1.py`
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\cliente_recados.py`
 
 ```python
 import requests
@@ -3253,7 +3073,66 @@ remover_recado(4)
 
 ---
 
-## Ficheiro: `.\modulo09\exercicios_extras\2-4.py`
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\comentarios_de_post.py`
+
+```python
+#Função reutilizável (sem classe, sem Flask): Escreva uma função listar_todos_os_comentarios_de_um_post(post_id) que faz GET em /posts/{post_id}/comments e retorna (com return, não print) só uma lista com os e-mails de quem comentou. 
+# Chame a função para 2 posts diferentes e imprima o resultado de cada chamada separadamente, fora da função.
+import requests
+
+def listar_todos_os_comentarios_de_um_post(post_id):
+    requisicao = requests.get(f"https://jsonplaceholder.typicode.com/posts/{post_id}/comments")
+    dados = requisicao.json()
+    lista_email = []
+    for comentario in dados:
+        lista_email.append(comentario["email"])
+    return lista_email
+   
+        
+
+print(listar_todos_os_comentarios_de_um_post(1))
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\get_com_status.py`
+
+```python
+#GET simples, com verificação de status: Faça um GET em /users/3. Antes de acessar qualquer dado, confirme que status_code == 200. Imprima nome, e-mail e cidade (address["city"]) desse usuário
+import requests
+
+url = "https://jsonplaceholder.typicode.com/users/3"
+resultado = requests.get(url)
+
+if resultado.status_code == 200:
+    dados =resultado.json()
+    print(dados["name"], dados["email"], dados["address"]["city"])
+else:
+    print("não foi possível conectar")
+
+
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\get_filtrando_posts.py`
+
+```python
+#GET numa lista, filtrando com o que você já sabe: Faça um GET em /posts (retorna 100 posts). Sem usar nada novo deste módulo, use um for normal para contar quantos posts têm userId igual a 1.
+import requests
+resposta_url = requests.get("https://jsonplaceholder.typicode.com/posts")
+dados = resposta_url.json()
+
+total = 0
+for posts in dados:
+    if posts["userId"] == 1:
+        total += 1
+print(total)
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\get_post_recados.py`
 
 ```python
 #GET + POST na mesma URL, com lista em memória: Crie uma pequena lista de "recados" em memória. 
@@ -3297,7 +3176,128 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\modulo09\prova\cliente.py`
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\post_cadastro.py`
+
+```python
+#POST com validação: Crie POST /cadastro, esperando um corpo {"nome": "...", "idade": ...}. 
+# Se faltar nome ou idade, responda 400 com uma mensagem clara. Se os dois vierem, responda 201 com os dados recebidos.
+
+from flask import Flask,request,jsonify
+
+app = Flask(__name__)
+cadastro = []
+
+
+@app.route("/cadastro", methods=["POST"])
+def criando_cadastro():
+    dados = request.get_json()
+    if not dados or "idade" not in dados or "nome" not in dados:
+        return jsonify({"erro":"dados faltantes ou não preenchidos"}),400
+    
+    cadastro.append(dados)
+    return jsonify(dados),201
+
+
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\post_simples.py`
+
+```python
+#POST simples: Envie um novo post para /posts, com {"title": "meu post", "body": "conteudo", "userId": 1}. Imprima o status_code e o corpo da resposta. 
+# (Essa API de teste não salva de verdade, mas simula a resposta como se tivesse salvo, geralmente devolvendo id: 101.)
+
+import requests
+url = "https://jsonplaceholder.typicode.com/posts"
+
+novo_post = {
+    "userId": 1,
+    "title": "meu post",
+    "body":"conteudo",
+}
+
+resposta = requests.post(url, json=novo_post)
+print(resposta.status_code)
+print(resposta.json())
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\rota_dobro.py`
+
+```python
+#Rota simples com parâmetro de URL: Crie GET /dobro/<int:numero>, retornando {"numero": numero, "resultado": numero * 2}.
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+@app.route("/dobro/<int:numero>", methods=["GET"])
+def calcula_dobro(numero):
+    return jsonify({"numero": numero, "resultado": numero * 2})
+
+#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
+@app.route("/soma/<int:a>/<int:b>")
+def soma(a,b):
+    return jsonify({"resultado": a+b})
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\rota_soma.py`
+
+```python
+#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
+
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+
+#Rota com múltiplos parâmetros: Crie GET /soma/<int:a>/<int:b>, retornando {"resultado": a + b}. Teste acessando pelo navegador com números diferentes.
+@app.route("/soma/<int:a>/<int:b>")
+def soma(a,b):
+    return jsonify({"resultado": a+b})
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\exercicios_extras\tratando_erros_get.py`
+
+```python
+#Tratando as duas categorias de erro separadamente: Escreva uma função buscar_usuario(id_usuario) que faz GET em /users/{id_usuario}, usando raise_for_status(). 
+# Capture separadamente: Timeout, ConnectionError, e HTTPError, com uma mensagem diferente para cada. Teste com um id_usuario que não existe (ex: 9999) para forçar o HTTPError.
+
+import requests
+
+def buscar_usuario(id_usuario):
+    try:
+        resposta = requests.get(f"https://jsonplaceholder.typicode.com/users/{id_usuario}", timeout=5)
+        resposta.raise_for_status()
+        dados = resposta.json()
+        return dados
+    except requests.exceptions.HTTPError as erro:
+       #poderia vim uma mensagem personalizada aqui mas como meio de boa pratico estou retornando o erro como
+       #print(f"erro ao capturar os dados, {erro}") os outro sqguem o mesmo formato
+       return erro
+    except requests.exceptions.ConnectionError as erro:
+         return erro
+    except requests.exceptions.Timeout as erro:
+        return erro
+
+    
+print(buscar_usuario(999))
+```
+
+---
+
+## Ficheiro: `.\09-cliente-servidor-flask\prova\cliente.py`
 
 ```python
 #Escreva um script cliente (usando requests) que testa a API do item anterior com pelo menos 3 chamadas diferentes: uma soma, uma subtração, e uma com operação inválida — imprimindo o resultado de cada uma.
@@ -3331,7 +3331,7 @@ calcula_invalido()
 
 ---
 
-## Ficheiro: `.\modulo09\prova\servidor.py`
+## Ficheiro: `.\09-cliente-servidor-flask\prova\servidor.py`
 
 ```python
 #Crie uma API Flask com GET /status, retornando {"status": "online"}.
@@ -3367,7 +3367,2743 @@ if __name__=="__main__":
 
 ---
 
-## Ficheiro: `.\projeto\API.py`
+## Ficheiro: `.\10-tipagem-e-pydantic\pydantic_intro.py`
+
+```python
+from pydantic import BaseModel, Field, EmailStr
+from typing import Optional
+
+class ProdutoSchema(BaseModel):
+    # Field(...) permite adicionar regras extras além do tipo.
+    # ... significa que é obrigatório. min_length=3 impede nomes muito curtos.
+    nome: str = Field(..., min_length=3, description="Nome do produto")
+    
+    # ge=0 (Greater than or Equal) garante que não teremos preços negativos.
+    preco: float = Field(..., ge=0)
+    
+    # Optional significa que o cliente pode não enviar a categoria. Se não enviar, será None.
+    categoria: Optional[str] = None 
+
+# Vamos testar o Pydantic na prática:
+dados_da_internet = {
+    "nome": "Mouse",
+    "preco": "59.90", # Repare: veio como string!
+    # categoria foi esquecida
+}
+
+# Ao instanciar a classe, o Pydantic faz a mágica:
+produto = ProdutoSchema(**dados_da_internet)
+
+print(produto.nome) # Imprime: Mouse
+print(type(produto.preco)) # Imprime: <class 'float'>. Ele converteu a string "59.90" para float sozinho!
+```
+
+---
+
+## Ficheiro: `.\10-tipagem-e-pydantic\atividades\AnalisarNota.py`
+
+```python
+#exercicio 3
+
+def analisar_nota(notas: list[float]) -> tuple[float, float]:
+    media = sum(notas) / len(notas)
+    maior_nota = max(notas)
+    return media, maior_nota
+```
+
+---
+
+## Ficheiro: `.\10-tipagem-e-pydantic\atividades\exercicios_modulo11_p2.py`
+
+```python
+"""
+Módulo 11 — Tipagem Estática, Pydantic v2 e FastAPI
+Arquivo de Exercícios Práticos (#4 e #5)
+
+Instruções:
+- Abra este arquivo no seu VS Code.
+- Complete o código nos locais indicados com '# TODO'.
+- Execute o arquivo com `python exercicios_modulo11_p2.py` para testar suas validações!
+"""
+
+from typing import Any
+from pydantic import BaseModel, Field
+
+
+# ==============================================================================
+# EXERCÍCIO #4: Schema de Usuário com Pydantic v2
+# ==============================================================================
+# Crie uma classe 'UsuarioSchema' herdeira de BaseModel contendo:
+# 1. 'id': inteiro positivo (dica: use Field(gt=0))
+# 2. 'nome': string com pelo menos 3 caracteres (dica: Field(min_length=3))
+# 3. 'email': string
+# 4. 'idade': inteiro opcional (padrão None)
+# 5. 'ativo': booleano com valor padrão True
+
+class UsuarioSchema(BaseModel):
+    # TODO: Defina os campos tipados e com as validações requeridas aqui
+    pass
+
+
+# ==============================================================================
+# EXERCÍCIO #5: Schemas Aninhados (Nested Models) para E-commerce
+# ==============================================================================
+# 1. Crie o schema 'ItemSchema':
+#    - 'nome': str
+#    - 'preco': float maior que zero (gt=0)
+#    - 'quantidade': int maior que zero (gt=0)
+#
+# 2. Crie o schema 'PedidoSchema':
+#    - 'id_pedido': int
+#    - 'cliente': str
+#    - 'itens': lista de ItemSchema (list[ItemSchema])
+#    - Adicione um método 'calcular_total(self) -> float' que soma (preco * quantidade) de cada item.
+
+class ItemSchema(BaseModel):
+    # TODO: Defina os campos do item
+    pass
+
+
+class PedidoSchema(BaseModel):
+    # TODO: Defina os campos do pedido e o método calcular_total
+    pass
+
+
+# ==============================================================================
+# ÁREA DE TESTES (Rode este arquivo para verificar suas implementações!)
+# ==============================================================================
+if __name__ == "__main__":
+    print("--- Testando Exercício 4 ---")
+    try:
+        user = UsuarioSchema(id=1, nome="Ana", email="ana@email.com")
+        print("✅ Usuário criado com sucesso:", user.model_dump())
+    except Exception as e:
+        print("❌ Erro no Exercício 4:", e)
+
+    print("\n--- Testando Exercício 5 ---")
+    try:
+        item1 = ItemSchema(nome="Teclado", preco=150.0, quantidade=2)
+        item2 = ItemSchema(nome="Mouse", preco=80.0, quantidade=1)
+        pedido = PedidoSchema(id_pedido=101, cliente="Carlos", itens=[item1, item2])
+        print(f"✅ Pedido de {pedido.cliente} criado. Total: R$ {pedido.calcular_total():.2f}")
+    except Exception as e:
+        print("❌ Erro no Exercício 5:", e)
+```
+
+---
+
+## Ficheiro: `.\10-tipagem-e-pydantic\atividades\Produtos.py`
+
+```python
+from typing import Union, Optional
+#exercicio 2
+
+def buscar_produto(produtos: list[dict[str, any]], produto_id: Union[int, str]) -> Optional[dict[str, any]]:
+    for produto in produtos:
+        if produto["id"] == produto_id:
+            return produto
+    return None
+```
+
+---
+
+## Ficheiro: `.\10-tipagem-e-pydantic\codigo-legado\anotacoes_de_tipos.py`
+
+```python
+from typing import Any
+
+def processar_pedidos(pedidos: list[dict[str, Any]], desconto_padrao: float =0.0) -> list[float]:
+    pedidos_processados: list[float] = []
+    for pedido in pedidos:
+        valor_final: float = pedido["valor"] - (pedido["valor"] * desconto_padrao)
+        pedidos_processados.append(valor_final)
+    return pedidos_processados
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\fastapi-intro\main.py`
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+@app.get("/livros/{livro_id}")
+def buscar_livro(livro_id: int, detalhado: bool = False):
+    return {
+        "mensagem": "Livro encontrado", 
+        "livro_id": livro_id, 
+        "modo_detalhado": detalhado,
+    }
+
+
+class LivroSchema(BaseModel):
+    titulo: str = Field(min_length=2)
+    autor: str
+    paginas: int = Field(gt=0)
+
+@app.post("/livros", status_code=201)
+def criar_livro(livro: LivroSchema):
+    return{
+        "mensagem": "livro cadastrado",
+        "dados": livro.model_dump()
+    }
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\fastapi-intro\prova.py`
+
+```python
+"""
+* Liste pelo menos **3 problemas graves de engenharia e más práticas** presentes no código acima.
+* Refatore o código reescrevendo-o com as melhores práticas de mercado: utilize um **Schema Pydantic v2**, **Type Hints**, o **código de status HTTP correto (201)** e tratamento adequado de validação.
+from fastapi import FastAPI
+
+app = FastAPI()
+
+# Banco de dados simulado em memória
+BANCO_DE_DADOS = []
+
+@app.post("/cadastrar")
+def cadastrar(nome, preco, estoque=10):
+    if nome == "" or len(nome) < 3:
+        return {"erro": "Nome invalido", "status": 200}
+        
+    if preco <= 0:
+        return {"erro": "Preco deve ser maior que zero", "status": 200}
+        
+    produto = {"id": len(BANCO_DE_DADOS) + 1, "nome": nome, "preco": preco, "estoque": estoque}
+    BANCO_DE_DADOS.append(produto)
+    
+    return {"mensagem": "Criado", "produto": produto}"""
+
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+
+
+app = FastAPI()
+
+# Banco de dados simulado em memória
+BANCO_DE_DADOS = []
+class ProdutoCreate(BaseModel):
+    nome: str = Field(min_length=3)
+    preco: float = Field(ge=0)
+    estoque: int = Field(default=0)
+
+
+@app.post("/cadastrar")
+def cadastrar(produto: ProdutoCreate):
+    novo_produto = produto.model_dump()
+    
+    novo_produto["id"] = len(BANCO_DE_DADOS) + 1
+    BANCO_DE_DADOS.append(novo_produto)
+    
+    return {"mensagem": "Criado", "produto": novo_produto}
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\herdado\SistemaBancario.py`
+
+```python
+from fastapi import FastAPI, HTTPException, status, Depends, Header
+from pydantic import  BaseModel, Field
+
+app = FastAPI()
+
+SALDOS = {"conta_a": 1000.0, "conta_b": 200.0}
+
+
+class contaBacaria(BaseModel):
+    origem : str
+    destino: str
+    valor: float = Field(...,gt=0, description="valor deve ser maior que zero")
+
+def valida_token(token_valido: str = Header(...)) -> str:
+    if token_valido !="token-secret-xyz":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token invalido"
+        )
+def valida_contas(conta_origem: str,  conta_destino: str) ->None:
+    if conta_origem not in  SALDOS or conta_destino not in SALDOS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="conta de origem ou destino não existem"
+        )
+def valida_valor(valor: float, origem: str) -> None:
+    if SALDOS[origem]< valor:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Saldo insuficiente"
+        )
+    
+
+@app.post("/transferir_legado",dependencies=[Depends(valida_token)], status_code=status.HTTP_200_OK)
+def transferir_legado(dados: contaBacaria):
+
+    valida_contas(dados.origem, dados.destino)
+    valida_valor(dados.valor, dados.origem)
+
+    SALDOS[dados.origem] -= dados.valor
+    SALDOS[dados.destino] += dados.valor
+
+
+
+    return {
+        "sucesso": True,
+        "mensagem": "Transferencia realizada",
+        "saldo_origem": SALDOS[dados.origem],
+    }
+
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\injecao-dependencias\paginacao.py`
+
+```python
+from fastapi import FastAPI, Depends, Header, status, HTTPException
+
+
+app = FastAPI()
+ITENS_BANCO = list(range(1, 101))
+
+def parametros_paginacao( skip: int = 0, limit: int = 10) -> dict :
+    if skip < 0 :
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="O parâmetro 'skip' não pode ser negativo"
+        )
+    if limit <= 0 or limit >50:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="O parâmetro 'limit' deve estar entre 1 e 50"
+        )
+
+    return {"skip": skip,
+            "limit": limit}
+
+
+@app.get("/itens")
+def busca_itens(paginacao: dict = Depends(parametros_paginacao)):
+    
+
+    skip = paginacao["skip"]
+    limit = paginacao["limit"]
+
+    itens_fatiados = ITENS_BANCO[skip : skip+limit]
+
+    return {
+        "total": len(ITENS_BANCO),
+        "skip": skip,
+        "limit": limit,
+        "itens": itens_fatiados
+    }
+
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\injecao-dependencias\encadeadas\permissoes.py`
+
+```python
+from fastapi import FastAPI, status, HTTPException, Depends, Header
+
+
+app = FastAPI()
+
+
+def obter_usuario_logado( x_user_role: str = Header(...)) -> str:
+    if x_user_role != "admin" and x_user_role != "operador":
+        raise HTTPException(
+            status_code= status.HTTP_401_UNAUTHORIZED,
+            detail="Perfil de acesso não reconhecido"
+        ) 
+
+    return x_user_role
+
+def exigir_admin(role : str = Depends(obter_usuario_logado)):
+    if role != "admin":
+        raise HTTPException(
+            status_code= status.HTTP_403_FORBIDDEN,
+            detail="Acesso restrito a administradores"
+        )
+
+    return role
+
+
+@app.delete("/sistema/resetar")
+def resetar_sistema(usuario: str = Depends (obter_usuario_logado)):
+    return {
+        "mensagem": "Sistema resetado com suscesso"
+    }
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-1\atividade.py`
+
+```python
+from sqlalchemy.orm import Mapped, mapped_column, DeclarativeBase
+from sqlalchemy import create_engine, String
+from typing import Optional
+from datetime import datetime
+
+engine = create_engine("sqlite:///cliente.db", echo=True)
+
+class Base (DeclarativeBase):
+    pass
+
+class Cliente(Base):
+    __tablename__="cliente"
+
+    id:Mapped[int] =mapped_column(primary_key=True)
+    nome: Mapped[str] =mapped_column(String(100))
+    email: Mapped[str] =mapped_column(String(120), unique=True)
+    telefone: Mapped[Optional[str]]
+    ativo: Mapped[bool] =mapped_column(default=True)
+    cadastro_em: Mapped[datetime] =mapped_column(default=datetime.now)
+
+    
+    def __repr__(self) -> str:
+        return f"Cliente(id={self.id}, nome={self.nome!r})"
+
+Base.metadata.create_all(engine)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-1\corrigido.py`
+
+```python
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import create_engine,Numeric
+from datetime import datetime
+from decimal import Decimal
+
+class Base(DeclarativeBase):
+    pass
+
+class Cliente(Base):
+    __tablename__ = "cliente"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    saldo: Mapped[Decimal] = mapped_column(Numeric(12,2), default=Decimal("0.00"))
+    idade: Mapped[int]
+    cadastrado_em: Mapped[datetime] = mapped_column(default=datetime.now)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-1\models.py`
+
+```python
+from sqlalchemy import ForeignKey, String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, Session
+
+
+class Base(DeclarativeBase):
+    pass
+
+class Autor(Base):
+    __tablename__ = "autor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str] = mapped_column(unique=True)
+    livros: Mapped[list["Livro"]] = relationship(back_populates="autor")
+
+
+class Livro(Base):
+    __tablename__ = "livro"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    titulo: Mapped[str] = mapped_column(String(100))
+    paginas: Mapped[int]
+    autor_id: Mapped[int] = mapped_column(ForeignKey("autor.id"))
+    autor: Mapped["Autor"] = relationship(back_populates="livros")
+
+
+engine = create_engine("sqlite:///biblioteca_orm.db")
+Base.metadata.create_all(engine)
+
+with Session(engine) as session:
+    autor = Autor(nome="teste")
+
+    livro1 = Livro(titulo="tituloteste", paginas=202, autor=autor)
+    livro2 = Livro(titulo="testedois", paginas=150, autor=autor)
+
+    session.add(autor)
+    session.commit()
+
+
+
+
+
+print(Base.metadata.tables.keys())
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-2\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+
+engine = create_engine("sqlite:///lojaAula2.db", echo=True)
+
+SessionLocal = sessionmaker(bind=engine)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-2\main.py`
+
+```python
+from decimal import Decimal
+
+from database import SessionLocal, engine
+from models import Base, Cliente
+from operacoes import criar_cliente, creditar_saldo, transferir
+
+
+def mostrar_saldos(rotulo: str, ana_id: int, bia_id: int) -> None:
+    with SessionLocal() as session:
+        ana = session.get(Cliente, ana_id)
+        bia = session.get(Cliente, bia_id)
+        print(f"{rotulo} Ana: {ana.saldo} | Bia: {bia.saldo}")
+
+
+if __name__ == "__main__":
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
+    # ETAPA 1: criar Ana e Bia (ids guardados DENTRO do with)
+    with SessionLocal() as session:
+        ana = criar_cliente(session=session, nome="Ana", email="ana@x.com", idade=22)
+        bia = criar_cliente(session=session, nome="Bia", email="bia@x.com", idade=20)
+        ana_id, bia_id = ana.id, bia.id
+    print("ETAPA 1: ids", ana_id, bia_id)
+
+    # ETAPA 2: e-mail duplicado
+    with SessionLocal() as session:
+        try:
+            criar_cliente(session=session, nome="Dudu", email="ana@x.com", idade=23)
+        except ValueError as erro:
+            print("ETAPA 2:", erro)
+
+    # ETAPA 3: creditar
+    with SessionLocal() as session:
+        cliente = creditar_saldo(session=session, cliente_id=ana_id, valor=Decimal("100.00"))
+        print("ETAPA 3: saldo da Ana", cliente.saldo)
+
+    # ETAPA 4: transferência que funciona
+    with SessionLocal() as session:
+        transferir(session=session, origem_id=ana_id, destino_id=bia_id, valor=Decimal("30.00"))
+    mostrar_saldos("ETAPA 4:", ana_id, bia_id)
+
+    # ETAPA 5: transferência que deve falhar
+    print("ETAPA 5: tentando transferir 500...")
+    with SessionLocal() as session:
+        try:
+            transferir(session=session, origem_id=ana_id, destino_id=bia_id, valor=Decimal("500.00"))
+        except ValueError as erro:
+            print("ETAPA 5: recusada ->", erro)
+
+    # ETAPA 6: a prova, numa sessão nova
+    mostrar_saldos("ETAPA 6:", ana_id, bia_id)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-2\models.py`
+
+```python
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import Numeric
+from datetime import datetime
+from decimal import Decimal
+
+class Base(DeclarativeBase):
+    pass
+
+class Cliente(Base):
+    __tablename__ = "cliente"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    saldo: Mapped[Decimal] = mapped_column(Numeric(12,2), default=Decimal("0.00"))
+    idade: Mapped[int]
+    cadastrado_em: Mapped[datetime] = mapped_column(default=datetime.now)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\atividades-2\operacoes.py`
+
+```python
+from decimal import Decimal
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from models import Cliente
+
+
+def criar_cliente(session: Session, nome: str, email: str, idade: int) -> Cliente:
+    cliente = Cliente(nome=nome, email=email, idade=idade)
+    session.add(cliente)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"E-mail já cadastrado: {email}")
+    return cliente
+
+
+def creditar_saldo(session: Session, cliente_id: int, valor: Decimal) -> Cliente:
+    cliente = session.get(Cliente, cliente_id)
+    if cliente is None:
+        raise ValueError(f"Cliente {cliente_id} inexistente")
+
+    cliente.saldo += valor
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return cliente
+
+
+def transferir(session: Session, origem_id: int, destino_id: int, valor: Decimal) -> None:
+    origem = session.get(Cliente, origem_id)
+    destino = session.get(Cliente, destino_id)
+
+    if origem is None:
+        raise ValueError(f"Conta de origem {origem_id} inexistente")
+    if destino is None:
+        raise ValueError(f"Conta de destino {destino_id} inexistente")
+    if origem.saldo < valor:
+        raise ValueError(f"Saldo insuficiente: saldo atual {origem.saldo}, valor pedido {valor}")
+
+    origem.saldo -= valor
+    destino.saldo += valor
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\consultas.py`
+
+```python
+from sqlalchemy import select, func, desc
+from sqlalchemy.orm import Session
+from models import Livro, Leitor, Emprestimo
+
+def listar_livros_disponiveis(session:Session) -> list[Livro]:
+
+    query = select(Livro).where(Livro.copias_disponiveis >0).order_by(Livro.titulo)
+    resultado = session.scalars(query)
+    livros = resultado.all()
+
+    return list(livros)
+
+def buscar_livros_por_titulo(session: Session, trecho: str) -> list[Livro]:
+
+    query = select(Livro).where(Livro.titulo.ilike(f"%{trecho}%"))
+    resultado = session.scalars(query)
+    livros = resultado.all()
+
+    return list(livros)
+
+def buscar_leitor_por_email(session:Session, email: str) -> Leitor | None:
+
+    query = select(Leitor).where(Leitor.email == email)
+    resultado = session.scalars(query)
+    leitor_email = resultado.one_or_none()
+
+    return leitor_email
+
+def listar_livros_pagina(session: Session, pagina: int, tamanho: int) -> list[Livro]:
+    if pagina <= 0:
+        raise ValueError(f"pagina {pagina} não valida")
+    if tamanho <= 0:
+        raise ValueError(f"tamanho {tamanho} é invalido")
+
+    pular = (pagina - 1) * tamanho
+
+    query = (
+        select(Livro)
+        .order_by(Livro.titulo)
+        .limit(tamanho)
+        .offset(pular)
+    )
+    return list(session.scalars(query).all())
+
+
+
+
+def contar_emprestimos_ativos(session:Session) -> int:
+    query = select(func.count(Emprestimo.id)).where(Emprestimo.devolvido_em.is_(None))
+    resultado = session.scalar(query)
+
+    return resultado or 0
+
+def listar_emprestimos_ativos(session:Session) -> list[tuple]: #(título, nome do leitor, data do empréstimo) com join, ordenado por título e depois por nome.
+    query = (select (Livro.titulo, Leitor.nome, Emprestimo.emprestado_em)
+             .select_from(Emprestimo)
+             .join(Livro, Emprestimo.livro_id == Livro.id)
+             .join(Leitor, Emprestimo.leitor_id == Leitor.id)
+             .where(Emprestimo.devolvido_em==None)
+             .order_by(Livro.titulo, Leitor.nome))
+
+    return session.execute(query).all()
+
+def emprestimos_por_livro(session:Session) -> list[tuple[str, int]]: #(título, total de empréstimos), incluindo livros sem nenhum empréstimo (total 0), ordenado por total decrescente e depois por título.
+
+    total_emprestimos = func.count(Emprestimo.id).label("total")
+
+    query = (select(Livro.titulo, total_emprestimos)
+             .outerjoin(Emprestimo, Livro.id == Emprestimo.livro_id)
+             .group_by(Livro.id, Livro.titulo)
+             .order_by(desc(total_emprestimos), Livro.titulo)
+             )
+
+    return session.execute(query).all()
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\consulta_legada.py`
+
+```python
+from sqlalchemy import func, select,desc
+from sqlalchemy.orm import Session
+
+from models import Emprestimo, Leitor, Livro
+#não que seja obregatorio mas por boa pratica seria bom definir o tipo de retorno na função, não irei definir aqui por ser muitas funções
+
+def livros_disponiveis(session: Session):
+    return session.scalars(select(Livro).where(Livro.copias_disponiveis > 0)).all()
+
+
+def buscar_leitor(session: Session, email: str):
+    return session.scalars(select(Leitor).where(Leitor.email == email)).one_or_none()  # é usar .one, .one_or_none é melhor, talvez caberia aqui também um scalar ao inves de scalars
+
+
+def buscar_livros(session: Session, trecho: str):
+    stmt = select(Livro).where(Livro.titulo.ilike(f"%{trecho}%"))  #temos dois erros aqui, primeiro que ele não defini % para o trecho, ou seja ele espera que a str já tenha ele, o que é um erro se não foi tratado antes da chamada, seria melhor usar ilike também
+    return session.scalars(stmt).all()
+
+
+def livros_raros(session: Session):
+    stmt = select(Livro).where(Livro.copias_disponiveis > 0, Livro.copias_disponiveis < 2)  #novamente utilizando parametros sem necessidade, o and é subentendido no select
+    return session.scalars(stmt).all()
+
+
+def total_de_livros(session: Session) -> int:   #observe que neste ele defini o retorno e nos demais não, demonstra uma falta de padrão
+    return session.scalars(select(Livro)).all()
+
+
+def pagina_de_livros(session: Session, pagina: int, tamanho: int):
+    stmt = select(Livro).limit(tamanho).offset((pagina-1) * tamanho).order_by(Livro.titulo)  #tem um erro na conta aqui, pela matematica ele precisa subtrarir por 1 antes de multiplicar, nem rodei e já vi o erro aqui, talvez porque acabei de fazer o exercicio e ta fresco na mentre
+    return session.scalars(stmt).all()
+
+
+def emprestimos_ativos(session: Session):
+    stmt = select(Emprestimo).where(Emprestimo.devolvido_em.is_(None))  #is none? quando fiz o meu fiz == none, se for usar is None melhor que seja .is_(None)
+    return session.scalars(stmt).all()
+
+
+def emprestimos_por_livro(session: Session):
+    stmt = (
+        select(Livro.titulo, func.count(Emprestimo.livro_id))  #count o que? ta vazia, vai contar o vento? hahahah
+        .join(Emprestimo, Emprestimo.livro_id == Livro.id, isouter=True)  #conheço esse isouter não, coisa de doido, vou pesquisar, descobrir que é equivalente ao left join
+        .group_by(Livro.id, Livro.titulo)  #se estiver seguindo a mesma regas das atividades está faltando ordenar por descrevente e o calculo do total oiu seja, faltando coisa, não vo corrigir porque já fiz na outra atividade
+    )
+    return session.execute(stmt).all()
+
+
+def emprestimos_com_titulo(session: Session):  #erro conceitual, esse arquive deve apenas realizar consultas, por mais que o get faça apenas capturas está acessando diretamente o banco, tem formas melhores de fazer isso do que com get e laço, mas funciona
+    total_emprestimos = func.count(Emprestimo.id).label("total")
+
+    query = (select(Livro.titulo, total_emprestimos)
+             .outerjoin(Emprestimo, Livro.id == Emprestimo.livro_id)
+             .group_by(Livro.id, Livro.titulo)
+             .order_by(desc(total_emprestimos), Livro.titulo)
+             )
+
+    return session.execute(query).all()
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine("sqlite:///biblioteca.db", echo=False)
+
+SessionLocal = sessionmaker(bind=engine) # estava Session, o correto é sessionmaker
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\main.py`
+
+```python
+import time
+from datetime import datetime
+import consultas
+from database import SessionLocal, engine
+from models import Base, Livro
+from operacoes import criar_leitor, criar_livro, devolver_livro, emprestar_livro
+
+
+def hora(momento: datetime.now) -> str:
+    return momento.strftime("%H:%M:%S")
+
+
+def mostrar_copias(rotulo: str, livro_id: int) -> None:
+    with SessionLocal() as session:
+        livro = session.get(Livro, livro_id)
+        print(f"{rotulo} cópias de '{livro.titulo}': {livro.copias_disponiveis}")
+
+
+def livros_disponiveis(session) -> list:
+    livro_disponivel = consultas.listar_livros_disponiveis(session)
+    return livro_disponivel
+
+def buscar_livro(session, trecho:str) -> Livro:
+    livro = consultas.buscar_livros_por_titulo(session, trecho)
+    return livro
+
+def buscar_leitor(session, email) -> Leitor:
+    buscar= consultas.buscar_leitor_por_email(session, email)
+    return buscar
+
+def listar_livros(session, pagina:int, tamanho:int) -> list[Livro]:
+    lista = consultas.listar_livros_pagina(session, pagina,tamanho)
+    return lista
+
+def emprestimos_ativos(session) -> int:
+    emprestimos = consultas.contar_emprestimos_ativos(session)
+    return emprestimos
+
+def listar_emprestimos(session) ->list[tuple]:
+    return consultas.listar_emprestimos_ativos(session)
+
+def emprestimo_livro(session) -> list[tuple[str,int]]:
+    return print(consultas.emprestimos_por_livro(session))
+
+
+if __name__ == "__main__":
+    with SessionLocal() as session:
+        #livros_disponiveis(session)
+        #buscar_livro(session,"vidas")
+        #buscar_leitor(session, "bruno@x.com")
+        #listar_livros(session, 2,2)
+        #emprestimos_ativos(session)
+        #listar_emprestimos(session)
+        emprestimo_livro(session)
+
+
+
+#abaico já foi feito a população do banco dedos, deixei aqui apenas por exercicio
+"""    # ETAPA 1: cadastros iniciais
+    with SessionLocal() as session:
+        livro1 = criar_livro(session=session, titulo="Dom Casmurro", copias_disponiveis=3)
+        livro2 = criar_livro(session=session, titulo="Memórias Póstumas", copias_disponiveis=2)
+        livro3 = criar_livro(session=session, titulo="O Cortiço", copias_disponiveis=1)
+        livro4 = criar_livro(session=session, titulo="Vidas Secas", copias_disponiveis=4)
+        livro5 = criar_livro(session=session, titulo="Capitães da Areia", copias_disponiveis=2)
+        livro6 = criar_livro(session=session, titulo="Iracema", copias_disponiveis=1)
+        leitor1 = criar_leitor(session=session, nome="Ana", email="ana@x.com")
+        leitor2 = criar_leitor(session=session, nome="Bruno", email="bruno@x.com")
+        leitor3 = criar_leitor(session=session, nome="Carla", email="Carla@x.com")
+        leitor4 = criar_leitor(session=session, nome="Diego", email="Diego@x.com")
+        livro1_id, livro2_id, livro3_id, livro4_id, livro5_id,livro6_id = livro1.id, livro2.id, livro3.id, livro4.id, livro5.id, livro6.id
+        leitor1_id, leitor2_id, leitor3_id, leitor4_id = leitor1.id, leitor2.id, leitor3.id, leitor4.id
+    print("ETAPA 1: cadastros feitos")
+
+    # ETAPA 3: primeiro empréstimo
+    with SessionLocal() as session:
+        emp1 = emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor1_id)
+        emp2 = emprestar_livro(session=session, livro_id=livro3_id, leitor_id=leitor1_id)
+        emp3 = emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor2_id)
+        emp4 = emprestar_livro(session=session, livro_id=livro4_id, leitor_id=leitor2_id)
+        emp5 = emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor3_id)
+        emp5 = emprestar_livro(session=session, livro_id=livro6_id, leitor_id=leitor3_id)
+        emp5 = emprestar_livro(session=session, livro_id=livro2_id, leitor_id=leitor4_id)
+        emp5 = emprestar_livro(session=session, livro_id=livro4_id, leitor_id=leitor4_id)
+        print(f"ETAPA 3: emprestado às {hora(emp1.emprestado_em)} (agora são {hora(datetime.now())})")
+        emp1_id = emp1.id
+"""
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\models.py`
+
+```python
+from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Livro(Base):
+    __tablename__ = "livro"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    titulo: Mapped[str] = mapped_column(String(120), unique=True)
+    copias_disponiveis: Mapped[int]
+
+
+    def __repr__(self) -> str:
+        return (
+            f"Livro(id={self.id}, titulo={self.titulo!r}, "
+            f"copias_disponiveis={self.copias_disponiveis})"
+        )
+
+
+class Leitor(Base):
+    __tablename__ = "leitor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+
+    def __repr__(self):
+        return (
+            f"Leitor id={self.id}, nome {self.nome}, email {self.email})"
+        )
+
+
+class Emprestimo(Base):
+    __tablename__ = "emprestimo"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    livro_id: Mapped[int] = mapped_column(ForeignKey("livro.id"))
+    leitor_id: Mapped[int] = mapped_column(ForeignKey("leitor.id")) #nome da tabela estava incorreta com "leitores" 
+    emprestado_em: Mapped[datetime] = mapped_column(default=datetime.now) #a função estava com () no datetime.now() capturando o momento que o sistema abriu e não a hora atual
+    devolvido_em: Mapped[Optional[datetime]]
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-3\operacoes.py`
+
+```python
+from datetime import datetime
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from models import Emprestimo, Leitor, Livro
+
+
+def criar_livro(session: Session, titulo: str, copias_disponiveis: int) -> Livro:
+    if copias_disponiveis < 1:
+        raise ValueError("É necessário pelo menos uma cópia")
+
+    livro = Livro(titulo=titulo, copias_disponiveis=copias_disponiveis)
+    session.add(livro)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"Título já cadastrado: {titulo}")
+    return livro
+
+
+def criar_leitor(session: Session, nome: str, email: str) -> Leitor:
+    leitor = Leitor(nome=nome, email=email)
+    session.add(leitor)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback() #faltou os parentes do rollback
+        raise ValueError(f"E-mail já cadastrado: {email}")
+    return leitor
+
+
+def emprestar_livro(session: Session, livro_id: int, leitor_id: int) -> Emprestimo:
+    livro = session.get(Livro, livro_id)
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f"leitor {leitor_id} não existe")
+    if livro is None:
+        raise ValueError(f"Livro {livro_id} não encontrado")
+    if livro.copias_disponiveis < 1:
+        raise ValueError(f"Livro {livro_id} sem cópias disponíveis")
+    
+
+    livro.copias_disponiveis -= 1
+    emprestimo = Emprestimo(livro_id=livro_id, leitor_id=leitor_id)
+    session.add(emprestimo)
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return emprestimo
+
+
+def devolver_livro(session: Session, emprestimo_id: int) -> None:
+    emprestimo = session.get(Emprestimo, emprestimo_id)
+    if emprestimo is None:
+        raise ValueError(f"Empréstimo {emprestimo_id} não encontrado")
+
+    livro = session.get(Livro, emprestimo.livro_id)
+    if emprestimo.devolvido_em is not None: #estava faltando a verificação se o campo de devolução já estava preenchido para aquela operação, então adicinei a verificação
+        raise ValueError(f"devolução já efetuada")
+    emprestimo.devolvido_em = datetime.now()
+    livro.copias_disponiveis += 1
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\consultas.py`
+
+```python
+from sqlalchemy import select, func, desc
+from sqlalchemy.orm import Session,selectinload,joinedload
+from models import Livro, Leitor, Emprestimo, livro_autor, Autor
+
+def listar_livros_disponiveis(session:Session) -> list[Livro]:
+
+    query = select(Livro).where(Livro.copias_disponiveis >0).order_by(Livro.titulo)
+    resultado = session.scalars(query)
+    livros = resultado.all()
+
+    return list(livros)
+
+def buscar_livros_por_titulo(session: Session, trecho: str) -> list[Livro]:
+
+    query = select(Livro).where(Livro.titulo.ilike(f"%{trecho}%"))
+    resultado = session.scalars(query)
+    livros = resultado.all()
+
+    return list(livros)
+
+def buscar_leitor_por_email(session:Session, email: str) -> Leitor | None:
+
+    query = select(Leitor).where(Leitor.email == email)
+    resultado = session.scalars(query)
+    leitor_email = resultado.one_or_none()
+
+    return leitor_email
+
+def listar_livros_pagina(session: Session, pagina: int, tamanho: int) -> list[Livro]:
+    if pagina <= 0:
+        raise ValueError(f"pagina {pagina} não valida")
+    if tamanho <= 0:
+        raise ValueError(f"tamanho {tamanho} é invalido")
+
+    pular = (pagina - 1) * tamanho
+
+    query = (
+        select(Livro)
+        .order_by(Livro.titulo)
+        .limit(tamanho)
+        .offset(pular)
+    )
+    return list(session.scalars(query).all())
+
+
+
+
+def contar_emprestimos_ativos(session:Session) -> int:
+    query = select(func.count(Emprestimo.id)).where(Emprestimo.devolvido_em.is_(None))
+    resultado = session.scalar(query)
+
+    return resultado or 0
+
+def listar_emprestimos_ativos(session:Session) -> list[tuple]: #(título, nome do leitor, data do empréstimo) com join, ordenado por título e depois por nome.
+    query = (select (Livro.titulo, Leitor.nome, Emprestimo.emprestado_em)
+             .select_from(Emprestimo)
+             .join(Livro, Emprestimo.livro_id == Livro.id)
+             .join(Leitor, Emprestimo.leitor_id == Leitor.id)
+             .where(Emprestimo.devolvido_em==None)
+             .order_by(Livro.titulo, Leitor.nome))
+
+    return session.execute(query).all()
+
+def emprestimos_por_livro(session:Session) -> list[tuple[str, int]]: #(título, total de empréstimos), incluindo livros sem nenhum empréstimo (total 0), ordenado por total decrescente e depois por título.
+
+    total_emprestimos = func.count(Emprestimo.id).label("total")
+
+    query = (select(Livro.titulo, total_emprestimos)
+             .outerjoin(Emprestimo, Livro.id == Emprestimo.livro_id)
+             .group_by(Livro.id, Livro.titulo)
+             .order_by(desc(total_emprestimos), Livro.titulo)
+             )
+
+    return session.execute(query).all()
+
+
+def livros_com_emprestimos(session: Session) -> list[Livro]:
+    query = (
+        select(Livro)
+        .where(Livro.emprestimos.any()) 
+        .options(selectinload(Livro.emprestimos)) # Já carrega os empréstimos em 1 query extra (evita N+1)
+        .order_by(Livro.titulo)
+    )
+    return list(session.scalars(query).all())
+
+def listar_emprestimo_do_leitor(session:Session, id_leitor: int) -> list[tuple]:  #(título do livro, emprestado_em, devolvido_em), usando joinedload no livro.
+    query = select(Emprestimo).where(Emprestimo.leitor_id == id_leitor).options(joinedload(Emprestimo.livro))
+
+    emprestimos = session.scalars(query).all()
+
+    return [
+        (emp.livro.titulo, emp.emprestado_em, emp.devolvido_em)
+        for emp in emprestimos
+    ]
+
+def historico_do_livro(session: Session, livro_id: int) -> list[tuple]:
+    query = (
+        select(Emprestimo)
+        .where(Emprestimo.livro_id == livro_id)
+        .options(joinedload(Emprestimo.leitor))
+        .order_by(Emprestimo.id)
+    )
+    historico = session.scalars(query).all()
+
+    return [
+        (his.leitor.nome, his.emprestado_em, his.devolvido_em)
+        for his in historico
+    ]
+
+def livros_do_autor(session:Session, nome_autor: str) -> list[Livro]:
+    query = select(Livro).where(Livro.autores.any(Autor.nome == nome_autor,)).order_by(Livro.id)
+
+    livros = session.scalars(query).all()
+    return list(livros)
+
+
+def listar_autores(session:Session) -> list[Autor]:
+    query = select(Autor).order_by(Autor.nome)
+    autores = session.scalars(query).all()
+    return list(autores)
+
+def livros_com_autores(session:Session) ->list[Livro]:
+    query = select(Livro).options(selectinload(Livro.autores)).order_by(Livro.titulo)
+    lista = session.scalars(query).all()
+    return list(lista)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\consultas_com_heranca.py`
+
+```python
+from datetime import datetime
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, joinedload,selectinload
+
+from database import SessionLocal
+from models import Autor, Emprestimo, Leitor, Livro
+
+
+def listar_emprestimos_detalhe(session: Session) -> list[tuple]:
+    query = select(Emprestimo).options(
+        joinedload(Emprestimo.livro),
+        joinedload(Emprestimo.leitor))
+    lista = session.scalars(query).all()
+                                                            
+    return [
+        (lis.livro.titulo, lis.leitor.nome, lis.devolvido_em) for lis in lista 
+    ]
+
+
+def livros_para_relatorio(session: Session) -> list[Livro]:
+    query = (
+        select(Livro)
+        .options(selectinload(Livro.emprestimos))
+        .order_by(Livro.titulo)
+    )
+    return list(session.scalars(query).all())
+
+def adicionar_autor(session: Session, livro_id: int, autor_id: int) -> None:
+    livro = session.get(Livro, livro_id)
+    if livro is None:
+        raise ValueError(f"O livro de id {livro_id} não encontrado")
+
+    autor = session.get(Autor, autor_id)
+    if autor is None:
+        raise ValueError(f"autor de id {autor_id} não encontrado")
+
+    if autor in livro.autores:
+        raise ValueError("autor ja assosciado")
+    livro.autores.append(autor)
+
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise 
+
+
+
+def livros_do_autor(session: Session, nome: str) -> list[Livro]:
+    query = (
+        select(Livro).where(Livro.autores.any(Autor.nome == nome)).options(selectinload(Livro.autores)).order_by(Livro.titulo)
+    )
+    livros = list(session.scalars(query).all())
+    return livros
+
+
+def remover_leitor(session: Session, leitor_id: int) -> None:
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f"Leitor {leitor_id} não existe")
+
+    tem_emprestimo = session.scalar(
+        select(Emprestimo.id).where(Emprestimo.leitor_id == leitor_id).limit(1)
+    )
+    if tem_emprestimo is not None:
+        raise ValueError(
+            f"Não é possível excluir '{leitor.nome}': leitor possui empréstimos registrados"
+        )
+
+    session.delete(leitor)
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
+def total_emprestimos_do_leitor(session: Session, leitor_id: int) -> int:
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f" leitor {leitor_id} não encontrado")
+    query = select(func.count(Emprestimo.id)).where(Emprestimo.leitor_id == leitor_id)
+    return session.scalar(query) or 0
+
+
+def devolver_todos_do_leitor(session: Session, leitor_id: int) -> None:
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f"leitor {leitor_id} inexistente")
+    for emp in leitor.emprestimos:
+        if emp.devolvido_em is None:
+            emp.devolvido_em = datetime.now()
+            emp.livro.copias_disponiveis += 1
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
+def listar_autores(session:Session) -> list[Autor]:
+    query = select(Autor).order_by(Autor.nome)
+    autores = session.scalars(query).all()
+    return list(autores)
+
+
+def listar_leitores(session:Session) -> list[Leitor]:
+    return session.scalars(select(Leitor)).all()
+
+
+if __name__=="__main__":
+    with SessionLocal() as session:
+        #print(listar_emprestimos_detalhe(session))
+        #print(livros_para_relatorio(session))
+        #print(adicionar_autor(session,1,3))
+        #print(livros_do_autor(session, "Machado de Assis"))
+        #print(listar_leitores(session))
+        #print(remover_leitor(session, 3))
+        #print(listar_leitores(session))
+        #print(total_emprestimos_do_leitor(session, 1))
+        print(livros_para_relatorio(session))
+        devolver_todos_do_leitor(session, 2)
+        #print(listar_emprestimos_detalhe(session))
+
+      
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine("sqlite:///biblioteca.db", echo=False)
+
+SessionLocal = sessionmaker(bind=engine) # estava Session, o correto é sessionmaker
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\main.py`
+
+```python
+import time
+from datetime import datetime
+import consultas
+from database import SessionLocal, engine
+from models import Base, Livro
+import operacoes as op
+
+
+def hora(momento: datetime.now) -> str:
+    return momento.strftime("%H:%M:%S")
+
+
+def mostrar_copias(rotulo: str, livro_id: int) -> None:
+    with SessionLocal() as session:
+        livro = session.get(Livro, livro_id)
+        print(f"{rotulo} cópias de '{livro.titulo}': {livro.copias_disponiveis}")
+
+
+def livros_disponiveis(session) -> list:
+    livro_disponivel = consultas.listar_livros_disponiveis(session)
+    return livro_disponivel
+
+def buscar_livro(session, trecho:str) -> Livro:
+    livro = consultas.buscar_livros_por_titulo(session, trecho)
+    return livro
+
+def buscar_leitor(session, email) -> Leitor:
+    buscar= consultas.buscar_leitor_por_email(session, email)
+    return buscar
+
+def listar_livros(session, pagina:int, tamanho:int) -> list[Livro]:
+    lista = consultas.listar_livros_pagina(session, pagina,tamanho)
+    return lista
+
+def emprestimos_ativos(session) -> int:
+    emprestimos = consultas.contar_emprestimos_ativos(session)
+    return emprestimos
+
+def listar_emprestimos(session) ->list[tuple]:
+    return consultas.listar_emprestimos_ativos(session)
+
+def emprestimo_livro(session) -> list[tuple[str,int]]:
+    return print(consultas.emprestimos_por_livro(session))
+
+def emprestimo_livro(session, livro_id, leitor_id) -> Emprestimo:
+    emprestimo = op.emprestar_livro(session,livro_id, leitor_id)
+    print(emprestimo)
+
+def consultar_emprestimo_livros(session):
+    livros = consultas.livros_com_emprestimos(session)
+    
+    for livro in livros:
+        print(f"{livro.titulo}: {len(livro.emprestimos)}")
+
+
+def emprestimos_do_leitor(session, leitor_id):
+    emprestimos = consultas.listar_emprestimo_do_leitor(session, leitor_id)
+        
+    for titulo, emprestado_em, devolvido_em in emprestimos:
+        data_emp = emprestado_em.strftime("%d/%m/%Y %H:%M")
+        data_dev = devolvido_em.strftime("%d/%m/%Y %H:%M") if devolvido_em else "Em aberto"
+        
+        print(f"Livro: {titulo} | Emprestado em: {data_emp} | Devolução: {data_dev}")
+
+
+def historico(session, leitor_id):
+    historico_livro = consultas.historico_do_livro(session, leitor_id)
+    for nome, emprestado_em, devolvido_em in historico_livro:
+        data_emp = emprestado_em.strftime("%d/%m/%Y %H:%M")
+        data_dev = devolvido_em.strftime("%d/%m/%Y %H:%M") if devolvido_em else "Em aberto"
+
+        print(f"nome {nome}, data de emprestimo {data_emp}, devolvido em {data_dev}")
+
+def livros_autores(session, nome_autor: str) -> None:
+    livros = consultas.livros_do_autor(session, nome_autor)
+    print(livros)
+
+
+def listar_autores(session) -> None:
+    autores = consultas.listar_autores(session)
+    print(autores)
+
+def lista_de_livros_com_autores(session) ->None:
+    for livro in consultas.livros_com_autores(session):
+        print(livro.titulo)
+        for autor in livro.autores:
+            print(" -", autor.nome)
+
+if __name__ == "__main__":
+    with SessionLocal() as session:
+        #print(livros_disponiveis(session))
+        #buscar_livro(session,"vidas")
+        #buscar_leitor(session, "bruno@x.com")
+        #print(listar_livros(session, 2,2))
+        #emprestimos_ativos(session)
+        #listar_emprestimos(session)
+        #emprestimo_livro(session)
+        #Base.metadata.create_all(engine)
+        #emprestimo_livro(session, 2,1)
+        #consultar_emprestimo_livros(session)
+        #emprestimos_do_leitor(session, 2)
+        #historico(session, 4)
+        #livros_autores(session, "Machado de Assis")
+        #listar_autores(session)
+        lista_de_livros_com_autores(session)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\models.py`
+
+```python
+from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import ForeignKey, String,  Column, Table
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+
+
+
+livro_autor = Table(
+    "livro_autor",
+    Base.metadata,
+    Column("livro_id", ForeignKey("livro.id"), primary_key=True),
+    Column("autor_id", ForeignKey("autor.id"), primary_key=True)
+    
+)
+
+
+
+class Autor(Base):
+    __tablename__= "autor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome:Mapped[str] = mapped_column(String(100), unique=True)
+    livros: Mapped[list["Livro"]] = relationship(secondary=livro_autor, back_populates="autores")
+
+    def __repr__(self):
+        return (
+            f"id: {self.id}"
+            f"autro: {self.nome},"
+        )
+
+
+class Livro(Base):
+    __tablename__ = "livro"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    titulo: Mapped[str] = mapped_column(String(120), unique=True)
+    copias_disponiveis: Mapped[int]
+    emprestimos: Mapped[list["Emprestimo"]] = relationship(back_populates="livro")
+    autores: Mapped[list["Autor"]] = relationship(secondary=livro_autor, back_populates="livros")
+
+
+
+    def __repr__(self) -> str:
+        return (
+            f"Livro(id={self.id}, titulo={self.titulo!r}, "
+            f"copias_disponiveis={self.copias_disponiveis})"
+        )
+
+
+class Leitor(Base):
+    __tablename__ = "leitor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    emprestimos: Mapped[list["Emprestimo"]] = relationship(back_populates="leitor")
+
+
+
+    def __repr__(self):
+        return (
+            f"Leitor id={self.id}, nome {self.nome}, email {self.email}"
+        )
+    
+
+
+class Emprestimo(Base):
+    __tablename__ = "emprestimo"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    livro_id: Mapped[int] = mapped_column(ForeignKey("livro.id"))
+    leitor_id: Mapped[int] = mapped_column(ForeignKey("leitor.id")) #nome da tabela estava incorreta com "leitores" 
+    emprestado_em: Mapped[datetime] = mapped_column(default=datetime.now) #a função estava com () no datetime.now() capturando o momento que o sistema abriu e não a hora atual
+    devolvido_em: Mapped[Optional[datetime]] = mapped_column(default=None)    
+    livro: Mapped["Livro"] = relationship(back_populates="emprestimos")
+    leitor: Mapped["Leitor"] = relationship(back_populates="emprestimos")
+
+    def __repr__(self):
+        return (
+            f"data de emprestimo={self.emprestado_em}, para {self.leitor}"
+        )
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\operacoes.py`
+
+```python
+from datetime import datetime
+
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from models import Emprestimo, Leitor, Livro, Autor
+
+
+def criar_livro(session: Session, titulo: str, copias_disponiveis: int) -> Livro:
+    if copias_disponiveis < 1:
+        raise ValueError("É necessário pelo menos uma cópia")
+
+    livro = Livro(titulo=titulo, copias_disponiveis=copias_disponiveis)
+    session.add(livro)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"Título já cadastrado: {titulo}")
+    return livro
+
+
+def criar_leitor(session: Session, nome: str, email: str) -> Leitor:
+    leitor = Leitor(nome=nome, email=email)
+    session.add(leitor)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback() #faltou os parentes do rollback
+        raise ValueError(f"E-mail já cadastrado: {email}")
+    return leitor
+
+
+def emprestar_livro(session: Session, livro_id: int, leitor_id: int) -> Emprestimo:
+    livro = session.get(Livro, livro_id)
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f"leitor {leitor_id} não existe")
+    if livro is None:
+        raise ValueError(f"Livro {livro_id} não encontrado")
+    if livro.copias_disponiveis < 1:
+        raise ValueError(f"Livro {livro_id} sem cópias disponíveis")
+    
+
+    livro.copias_disponiveis -= 1
+    emprestimo = Emprestimo(livro=livro, leitor=leitor)
+    session.add(emprestimo)
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return emprestimo
+
+
+def devolver_livro(session: Session, emprestimo_id: int) -> None:
+    emprestimo = session.get(Emprestimo, emprestimo_id)
+    if emprestimo is None:
+        raise ValueError(f"Empréstimo {emprestimo_id} não encontrado")
+
+    livro = session.get(Livro, emprestimo.livro_id)
+    if emprestimo.devolvido_em is not None: #estava faltando a verificação se o campo de devolução já estava preenchido para aquela operação, então adicinei a verificação
+        raise ValueError(f"devolução já efetuada")
+    emprestimo.devolvido_em = datetime.now()
+    livro.copias_disponiveis += 1
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
+def remover_livro(session: Session, livro_id: int) -> None:
+    livro = session.get(Livro, livro_id)
+    if livro is None:
+        raise ValueError(f"O livro {livro_id} não existe nos cadastrados.")
+
+    emprestimo_existente = session.scalars(
+        select(Emprestimo).where(Emprestimo.livro_id == livro_id)
+    ).first()
+
+    if emprestimo_existente is not None:
+        raise ValueError("Esse livro já teve empréstimos e não pode ser removido.")
+
+    try:
+        session.delete(livro)
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
+
+def criar_autor(session: Session, nome: str) -> Autor:
+    autor = Autor(nome=nome)
+    session.add(autor)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise
+    return autor
+
+
+def associar_autor(session: Session, titulo_livro: str, nome_autor: str) -> None:
+    livro = session.execute(
+        select(Livro).where(Livro.titulo == titulo_livro)
+    ).scalar_one_or_none()
+
+    autor = session.execute(
+        select(Autor).where(Autor.nome == nome_autor)
+    ).scalar_one_or_none()
+
+    if livro is None or autor is None:
+        raise ValueError("Autor ou livro inexistente")
+
+    if autor not in livro.autores:
+        livro.autores.append(autor)
+        try:
+            session.commit()
+        except IntegrityError:
+            session.rollback()
+            raise
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\popular.py`
+
+```python
+# popular.py
+from sqlalchemy.orm import Session
+from database import SessionLocal, engine
+from models import Base
+from operacoes import (
+    associar_autor,
+    criar_autor,
+    criar_leitor,
+    criar_livro,
+    emprestar_livro,
+)
+
+Base.metadata.create_all(engine)
+
+
+def popular_autores_e_livros(session: Session) -> None:
+    criar_livro(session=session, titulo="Antologia de Contos", copias_disponiveis=2)
+
+    dados_autores = {
+        "Machado de Assis": ["Dom Casmurro", "Memórias Póstumas", "Antologia de Contos"],
+        "Aluísio Azevedo": ["O Cortiço"],
+        "Graciliano Ramos": ["Vidas Secas", "Antologia de Contos"],
+        "Jorge Amado": ["Capitães da Areia"],
+        "José de Alencar": ["Iracema"],
+    }
+
+    for nome_autor, livros in dados_autores.items():
+        criar_autor(session, nome_autor)
+        for titulo_livro in livros:
+            associar_autor(session, titulo_livro, nome_autor)
+
+
+with SessionLocal() as session:
+    livro1 = criar_livro(session=session, titulo="Dom Casmurro", copias_disponiveis=3)
+    livro2 = criar_livro(session=session, titulo="Memórias Póstumas", copias_disponiveis=2)
+    livro3 = criar_livro(session=session, titulo="O Cortiço", copias_disponiveis=1)
+    livro4 = criar_livro(session=session, titulo="Vidas Secas", copias_disponiveis=4)
+    livro5 = criar_livro(session=session, titulo="Capitães da Areia", copias_disponiveis=2)
+    livro6 = criar_livro(session=session, titulo="Iracema", copias_disponiveis=1)
+
+    leitor1 = criar_leitor(session=session, nome="Ana", email="ana@x.com")
+    leitor2 = criar_leitor(session=session, nome="Bruno", email="bruno@x.com")
+    leitor3 = criar_leitor(session=session, nome="Carla", email="Carla@x.com")
+    leitor4 = criar_leitor(session=session, nome="Diego", email="Diego@x.com")
+
+    emprestar_livro(session=session, livro_id=livro1.id, leitor_id=leitor1.id)
+    emprestar_livro(session=session, livro_id=livro3.id, leitor_id=leitor1.id)
+    emprestar_livro(session=session, livro_id=livro1.id, leitor_id=leitor2.id)
+    emprestar_livro(session=session, livro_id=livro4.id, leitor_id=leitor2.id)
+    emprestar_livro(session=session, livro_id=livro1.id, leitor_id=leitor3.id)
+    emprestar_livro(session=session, livro_id=livro6.id, leitor_id=leitor3.id)
+    emprestar_livro(session=session, livro_id=livro2.id, leitor_id=leitor4.id)
+    emprestar_livro(session=session, livro_id=livro4.id, leitor_id=leitor4.id)
+
+    popular_autores_e_livros(session)
+
+print("Banco populado com sucesso!")
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\aula-4\seed.py`
+
+```python
+from requests import Session
+
+import operacoes as op
+
+
+def popular_autores_e_livros(session: Session) -> None:
+    # 1. Acrescenta o novo livro (ajuste o nome do parâmetro de cópias se necessário)
+    op.criar_livro(session, titulo="Antologia de Contos", copias=2)
+
+    # 2. Mapeia autores e seus livros conforme o enunciado
+    dados_autores = {
+        "Machado de Assis": ["Dom Casmurro", "Memórias Póstumas", "Antologia de Contos"],
+        "Aluísio Azevedo": ["O Cortiço"],
+        "Graciliano Ramos": ["Vidas Secas", "Antologia de Contos"],
+        "Jorge Amado": ["Capitães da Areia"],
+        "José de Alencar": ["Iracema"],
+    }
+
+    # 3. Cria cada autor e associa aos livros
+    for nome_autor, livros in dados_autores.items():
+        op.criar_autor(session, nome_autor)
+        for titulo_livro in livros:
+            op.associar_autor(session, titulo_livro, nome_autor)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine("sqlite:///biblioteca.db", echo=True)
+
+SessionLocal = sessionmaker(bind=engine)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\main.py`
+
+```python
+from database import SessionLocal, engine
+from models import Base, Livro
+from operacoes import criar_livro, criar_leitor, emprestar_livro, devolver_livro
+
+
+def mostrar_copias(rotulo: str, livro_id: int) -> None:
+    with SessionLocal() as session:
+        livro = session.get(Livro, livro_id)                    
+        print(f"{rotulo} cópias: {livro.copias_disponiveis}")
+
+
+if __name__ == "__main__":
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
+    # ETAPA 1: criar 1 livro (2 cópias) e 2 leitores
+    with SessionLocal() as session:
+        livro = criar_livro(session=session, titulo="mochileiro", copias_disponiveis=2)
+        leitor1 = criar_leitor(session=session, nome="allan", email="allan@x.com")
+        leitor2 = criar_leitor(session=session, nome="claud", email="claud@x.com")
+        livro_id, leitor1_id, leitor2_id = livro.id, leitor1.id, leitor2.id     # ids DENTRO do with
+    print("ETAPA 1: ids", livro_id,leitor1_id,leitor2_id)
+
+    # ETAPA 2: título repetido
+    with SessionLocal() as session:
+        try:
+            criar_livro(session=session, titulo="mochileiro", copias_disponiveis=1)
+        except ValueError as erro:
+            print("ETAPA 2:", erro)
+
+    with SessionLocal() as session:
+        try:
+            criar_livro(session=session, titulo="teste de copia", copias_disponiveis=0)
+        except ValueError as erro:
+            print("ETAPA 3", erro)
+
+    # ETAPA 3: livro com 0 cópias
+    # ETAPA 4: emprestar ao leitor 1 e mostrar_copias(...)
+    # ETAPA 5: emprestar para leitor 999 e mostrar_copias(...)
+    # ETAPA 6: emprestar ao leitor 2 e tentar um terceiro empréstimo
+    # ETAPA 7: devolver o primeiro empréstimo e mostrar_copias(...)
+    # ETAPA 8: devolver o mesmo de novo e mostrar_copias(...)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\models.py`
+
+```python
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import String, ForeignKey
+from datetime import datetime
+from typing import Optional
+
+
+class Base (DeclarativeBase):
+    pass
+
+class Livro(Base):
+    __tablename__="livro"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    titulo: Mapped[str] = mapped_column(String(120), unique=True)
+    copias_disponiveis: Mapped[int]
+
+class Leitor(Base):
+    __tablename__="leitor"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+
+class Emprestimo(Base):
+    __tablename__="emprestimo"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    livro_id: Mapped[int] = mapped_column(ForeignKey("livro.id"))
+    leitor_id: Mapped[int] = mapped_column(ForeignKey("leitor.id"))
+    emprestado_em: Mapped[datetime] = mapped_column(default=datetime.now)
+    devolvido_em: Mapped[Optional[datetime]]
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\operacoes.py`
+
+```python
+from sqlalchemy.orm import Session
+from models import Livro, Leitor, Emprestimo
+from datetime import datetime
+from sqlalchemy.exc import IntegrityError
+
+def criar_livro(session: Session, titulo: str, copias_disponiveis: int) -> Livro:
+    if  copias_disponiveis <1 :
+        raise ValueError("é necessário pelo menos uma copia")
+    
+    livro = Livro(titulo=titulo, copias_disponiveis=copias_disponiveis)
+    session.add(livro)
+    try:
+        session.commit()
+        return livro
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"titulo {titulo} já existente")
+    
+
+def criar_leitor(session: Session, nome:str, email:str) -> Leitor:
+    leitor = Leitor(nome=nome, email=email)
+    session.add(leitor)
+    try:
+        session.commit()
+        return leitor
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"email {email} já cadastrado")
+    
+
+def emprestar_livro(session:Session, livro_id: int, leitor_id:int) -> Emprestimo:
+   
+    livro = session.get(Livro, livro_id)
+    leitor = session.get(Leitor, leitor_id)
+
+    if livro is None:
+        raise ValueError(f"Livro {livro_id}não encontrado")
+    if leitor is None:
+        raise ValueError(f"Leitor {leitor_id} não encontrado")
+    if livro.copias_disponiveis < 1:
+        raise ValueError(f"O livro {livro_id} não tem copias disponíveis")
+
+    livro.copias_disponiveis -= 1
+    emprestimo = Emprestimo(livro_id=livro_id, leitor_id=leitor_id)
+    session.add(emprestimo)
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return emprestimo
+
+     
+
+def devolver_livro(session: Session, emprestimo_id: int) -> None:
+    emprestimo = session.get(Emprestimo, emprestimo_id)
+    if emprestimo is None:
+        raise ValueError(f"emprestimo {emprestimo_id} não existe")
+    if emprestimo.devolvido_em is not None:
+        raise ValueError(f"emprestimo {emprestimo_id} já devolvido")
+
+    livro = session.get(Livro, emprestimo.livro_id)
+    emprestimo.devolvido_em = datetime.now()
+    livro.copias_disponiveis += 1
+
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
+
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\atividade-b\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine("sqlite:///biblioteca.db", echo=False)
+
+SessionLocal = sessionmaker(bind=engine) # estava Session, o correto é sessionmaker
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\atividade-b\main.py`
+
+```python
+import time
+from datetime import datetime
+
+from database import SessionLocal, engine
+from models import Base, Livro
+from operacoes import criar_leitor, criar_livro, devolver_livro, emprestar_livro
+
+
+def hora(momento: datetime.now) -> str:
+    return momento.strftime("%H:%M:%S")
+
+
+def mostrar_copias(rotulo: str, livro_id: int) -> None:
+    with SessionLocal() as session:
+        livro = session.get(Livro, livro_id)
+        print(f"{rotulo} cópias de '{livro.titulo}': {livro.copias_disponiveis}")
+
+
+if __name__ == "__main__":
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
+    # ETAPA 1: cadastros iniciais
+    with SessionLocal() as session:
+        livro1 = criar_livro(session=session, titulo="Dom Casmurro", copias_disponiveis=2)
+        livro2 = criar_livro(session=session, titulo="Memórias Póstumas", copias_disponiveis=3)
+        leitor1 = criar_leitor(session=session, nome="Ana", email="ana@x.com")
+        leitor2 = criar_leitor(session=session, nome="Bruno", email="bruno@x.com")
+        livro1_id, livro2_id = livro1.id, livro2.id
+        leitor1_id, leitor2_id = leitor1.id, leitor2.id
+    print("ETAPA 1: cadastros feitos")
+
+    # ETAPA 2: novo leitor, depois de uma tentativa com e-mail repetido
+    with SessionLocal() as session:
+        try:
+            criar_leitor(session=session, nome="Intruso", email="ana@x.com")
+        except ValueError as erro:
+            print("ETAPA 2: cadastro recusado ->", erro)
+        carla = criar_leitor(session=session, nome="Carla", email="carla@x.com")
+        print("ETAPA 2: leitora cadastrada ->", carla.nome)
+
+    # ETAPA 3: primeiro empréstimo
+    with SessionLocal() as session:
+        emp1 = emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor1_id)
+        print(f"ETAPA 3: emprestado às {hora(emp1.emprestado_em)} (agora são {hora(datetime.now())})")
+    emp1_id = emp1.id
+
+    time.sleep(2)
+
+    # ETAPA 4: segundo empréstimo, 2 segundos depois
+    with SessionLocal() as session:
+        emp2 = emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor2_id)
+        print(f"ETAPA 4: emprestado às {hora(emp2.emprestado_em)} (agora são {hora(datetime.now())})")
+    mostrar_copias("ETAPA 4:", livro1_id)
+
+    # ETAPA 5: terceiro empréstimo do mesmo livro (que só tinha 2 cópias)
+    with SessionLocal() as session:
+        try:
+            emprestar_livro(session=session, livro_id=livro1_id, leitor_id=leitor1_id)
+            print("ETAPA 5: empréstimo realizado")
+        except ValueError as erro:
+            print("ETAPA 5: empréstimo recusado ->", erro)
+
+    # ETAPA 6: empréstimo para o leitor número 999
+    with SessionLocal() as session:
+        try:
+            emprestar_livro(session=session, livro_id=livro2_id, leitor_id=999)
+            print("ETAPA 6: empréstimo realizado para o leitor 999")
+        except ValueError as erro:
+            print("ETAPA 6: empréstimo recusado ->", erro)
+    mostrar_copias("ETAPA 6:", livro2_id)
+
+    # ETAPA 7: devolução, registrada duas vezes por engano
+    with SessionLocal() as session:
+        devolver_livro(session=session, emprestimo_id=emp1_id)
+        print("ETAPA 7: primeira devolução registrada")
+    mostrar_copias("ETAPA 7:", livro1_id)
+
+    with SessionLocal() as session:
+        try:
+            devolver_livro(session=session, emprestimo_id=emp1_id)
+            print("ETAPA 7: segunda devolução registrada")
+        except ValueError as erro:
+            print("ETAPA 7: devolução recusada ->", erro)
+    mostrar_copias("ETAPA 7:", livro1_id)
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\atividade-b\models.py`
+
+```python
+from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Livro(Base):
+    __tablename__ = "livro"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    titulo: Mapped[str] = mapped_column(String(120), unique=True)
+    copias_disponiveis: Mapped[int]
+
+
+class Leitor(Base):
+    __tablename__ = "leitor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+
+
+class Emprestimo(Base):
+    __tablename__ = "emprestimo"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    livro_id: Mapped[int] = mapped_column(ForeignKey("livro.id"))
+    leitor_id: Mapped[int] = mapped_column(ForeignKey("leitor.id")) #nome da tabela estava incorreta com "leitores" 
+    emprestado_em: Mapped[datetime] = mapped_column(default=datetime.now) #a função estava com () no datetime.now() capturando o momento que o sistema abriu e não a hora atual
+    devolvido_em: Mapped[Optional[datetime]]
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\orm-sqlalchemy\projeto-biblioteca\atividade-b\operacoes.py`
+
+```python
+from datetime import datetime
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from models import Emprestimo, Leitor, Livro
+
+
+def criar_livro(session: Session, titulo: str, copias_disponiveis: int) -> Livro:
+    if copias_disponiveis < 1:
+        raise ValueError("É necessário pelo menos uma cópia")
+
+    livro = Livro(titulo=titulo, copias_disponiveis=copias_disponiveis)
+    session.add(livro)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise ValueError(f"Título já cadastrado: {titulo}")
+    return livro
+
+
+def criar_leitor(session: Session, nome: str, email: str) -> Leitor:
+    leitor = Leitor(nome=nome, email=email)
+    session.add(leitor)
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback() #faltou os parentes do rollback
+        raise ValueError(f"E-mail já cadastrado: {email}")
+    return leitor
+
+
+def emprestar_livro(session: Session, livro_id: int, leitor_id: int) -> Emprestimo:
+    livro = session.get(Livro, livro_id)
+    leitor = session.get(Leitor, leitor_id)
+    if leitor is None:
+        raise ValueError(f"leitor {leitor_id} não existe")
+    if livro is None:
+        raise ValueError(f"Livro {livro_id} não encontrado")
+    if livro.copias_disponiveis < 1:
+        raise ValueError(f"Livro {livro_id} sem cópias disponíveis")
+    
+
+    livro.copias_disponiveis -= 1
+    emprestimo = Emprestimo(livro_id=livro_id, leitor_id=leitor_id)
+    session.add(emprestimo)
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return emprestimo
+
+
+def devolver_livro(session: Session, emprestimo_id: int) -> None:
+    emprestimo = session.get(Emprestimo, emprestimo_id)
+    if emprestimo is None:
+        raise ValueError(f"Empréstimo {emprestimo_id} não encontrado")
+
+    livro = session.get(Livro, emprestimo.livro_id)
+    if emprestimo.devolvido_em is not None: #estava faltando a verificação se o campo de devolução já estava preenchido para aquela operação, então adicinei a verificação
+        raise ValueError(f"devolução já efetuada")
+    emprestimo.devolvido_em = datetime.now()
+    livro.copias_disponiveis += 1
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\prova\desafio.py`
+
+```python
+from fastapi import FastAPI, Header, Depends, status, HTTPException
+from pydantic import BaseModel, Field
+
+
+app = FastAPI()
+
+
+class NovoPedidoSchema(BaseModel):
+    produto: str = Field(min_length=3)
+    valor: float = Field(gt=0)
+
+CLIENTES = {1: "Ana", 2: "Bruno"}
+CREDITOS = {1: 500.0, 2: 0.0}
+
+
+def obter_cliente_autenticado(x_cliente_id: int = Header(...)):
+    if x_cliente_id not in CLIENTES:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="cliente não identificado"
+        )
+
+    return x_cliente_id
+
+
+    
+def verificar_limite_credito(cliente_id: int = Depends(obter_cliente_autenticado)):
+    if CREDITOS[cliente_id] <=0:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="cliente sem limite de credito para novos pedidos"
+        )
+
+    return cliente_id
+
+
+@app.post("/pedidos", status_code=status.HTTP_201_CREATED)
+def criando_pedido(
+    pedido: NovoPedidoSchema,
+    cliente_id: int = Depends(verificar_limite_credito)
+):
+    return {
+        "mensagem": "Pedido criado com sucesso",
+        "cliente_id": cliente_id,
+        "produto": pedido.produto,
+        "valor": pedido.valor
+    }
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\prova\herdado.py`
+
+```python
+"""from fastapi import FastAPI, Header
+
+app = FastAPI()
+
+ASSINATURAS = {101: {"status": "ativa", "plano": "premium"}}
+
+
+@app.delete("/assinaturas/{id_assinatura}")
+def cancelar_assinatura(id_assinatura: int, token: str = Header(None)):
+    if token is None or token != "secret-token-123":
+        return {"erro": "Nao autorizado", "code": 401}
+
+    if id_assinatura not in ASSINATURAS:
+        return {"erro": "Assinatura nao encontrada", "code": 404}
+
+    if ASSINATURAS[id_assinatura]["status"] == "cancelada":
+        return {"erro": "Assinatura ja cancelada anteriormente", "code": 400}
+
+    ASSINATURAS[id_assinatura]["status"] = "cancelada"
+
+    return {"mensagem": "Assinatura cancelada com sucesso"}"""
+
+
+from fastapi import FastAPI, Header, HTTPException, status, Depends
+
+app = FastAPI()
+
+ASSINATURAS = {101: {"status": "ativa", "plano": "premium"}}
+
+
+def validar_token(token: str = Header(...)) -> str:
+    if token is None or token != "secret-token-123":
+        raise HTTPException(
+            status_code= status.HTTP_401_UNAUTHORIZED,
+            detail="não autorizado"
+        )
+
+def validacao_assinatura_cancelamento(id_assinatura):
+    if id_assinatura not in ASSINATURAS:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Assinatura não encontrada"
+        )
+    if ASSINATURAS[id_assinatura]["status"] == "cancelada":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Assinatura já cancelada"
+        )
+    
+
+
+@app.delete("/assinaturas/{id_assinatura}",dependencies= [Depends(validar_token)], status_code=status.HTTP_200_OK)
+
+def cancelar_assinatura(id_assinatura: int):
+    validacao_assinatura_cancelamento(id_assinatura)
+    ASSINATURAS[id_assinatura]["status"] = "cancelada"
+    return {
+        "sucesso": True,
+        "mensagem": "Assinatura cancelada com sucesso"}
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\pydantic\itemSchema.py`
+
+```python
+from pydantic import BaseModel, Field
+
+class ItemSchema(BaseModel):
+    nome: str
+    preco: float = Field(gt=0)
+    quantidade: int = Field(ge=1)
+
+class PedidoSchema(BaseModel):
+    id: int
+    itens: list[ItemSchema]
+
+
+    def calcular_total(self) -> float:
+        return sum(item.quantidade * item.preco for item in self.itens)
+
+
+
+if __name__ == "__main__":
+    item1 = ItemSchema(nome="Teclado", preco=150.0, quantidade=2)
+    item2 = ItemSchema(nome="Mouse", preco=80.0, quantidade=1)
+    
+    pedido = PedidoSchema(id=1001, itens=[item1, item2])
+    print(f"Pedido #{pedido.id} | Total: R$ {pedido.calcular_total():.2f}")
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\pydantic\prova2.py`
+
+```python
+from pydantic import BaseModel, Field, ValidationError
+from typing import Literal
+from fastapi import FastAPI
+
+
+class TransacaoSchema(BaseModel):
+    descricao: str = Field(min_length=3)
+    valor: float = Field(gt=0)
+    tipo : Literal["ENTRADA", "SAIDA"]
+
+
+app = FastAPI()
+
+@app.post("/transacao", status_code=201)
+def nova_transacao(transacao: TransacaoSchema):
+    if transacao.tipo == "SAIDA":
+        return {"mensagem": "tranferencia bem sucedida",
+                "taxa": transacao.valor *1.02}
+    else:
+        return {"mensagem": "Tranferencia Recebida",
+                "valor": transacao.valor }
+
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\pydantic\UsuarioSchema.py`
+
+```python
+from pydantic import BaseModel, Field, ValidationError
+
+class UsuarioSchema(BaseModel):
+    nome: str = Field(min_length=3)
+    idade: int = Field(gt=0)
+    email: str
+    ativo: bool = True
+
+
+
+
+if __name__ == "__main__":
+    print("--- Testando Exercício 1 ---")
+    try:
+        user = UsuarioSchema(nome="Alice", idade=25, email="alice@email.com")
+        print("Usuário Válido:", user.model_dump())
+        
+        # Teste de falha:
+        user_err = UsuarioSchema(nome="Al", idade=0, email="erro")
+    except ValidationError as e:
+        print("Erro de validação capturado corretamente!\n")
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\pydantic\relatorio\relatorioFinanceiro.py`
+
+```python
+from pydantic import BaseModel, Field
+from fastapi import FastAPI, HTTPException, status
+
+app = FastAPI()
+
+
+
+class FiltroRelatorioSchema(BaseModel):
+    data_inicial: str
+    data_fim: str
+    valor_minimo: float = Field(default=0.0, ge=0)
+
+
+@app.post("/relatorios/financeiro")
+def relatorio_financeiro(filtro: FiltroRelatorioSchema):
+    if filtro.data_inicial >= filtro.data_fim :
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A data inicial deve ser menor que a data final"
+        )
+
+    return {
+        "mensagem": "Relatório financeiro gerado com sucesso", 
+        "dados_filtro": filtro.model_dump(),
+    }
+    
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\revisao\revisao.py`
+
+```python
+from fastapi import FastAPI, status
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+LIVROS: list[dict] = []
+
+class livroSchame(BaseModel):
+    titulo: str = Field(min_length=2)
+    autor: str
+
+
+class livroOutSchemae(BaseModel):
+    id: int
+    titulo: str
+    autor: str
+
+
+@app.post("/livro", status_code=status.HTTP_201_CREATED, response_model=livroOutSchemae)
+def add(d: livroSchame):
+    novo_livro = {"id":len(LIVROS)+1, **d.model_dump()}
+    LIVROS.append(novo_livro)
+    return novo_livro
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\tratamento-erros-http\API.py`
+
+```python
+from typing import Annotated
+from fastapi import FastAPI, HTTPException, status, Depends, Header
+from BD import selectProduto, atualizarEstoque
+
+app = FastAPI()
+
+def parametro_paginacao(skip: int = 0, limit: int = 10):
+    if skip < 0:
+        raise HTTPException(
+            status_code= status.HTTP_400_BAD_REQUEST,
+            detail=f"o parametro 'skip' não pode ser negativo"
+        )
+
+    if limit <= 0 or limit >50:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"o parametro 'limit' deve está entre 1 e 50"
+        )
+
+    return {
+        "skip": skip,
+        "limit": limit
+    }
+
+
+
+
+
+@app.get("/produtos/{nome}")
+def buscarProduto(nome: str):
+    produto = selectProduto(nome)
+    if not produto:
+        raise HTTPException(
+            status_code= status.HTTP_404_NOT_FOUND,
+            detail=f"produto {nome} não encontrado"
+        )
+    return {"produto": produto }
+
+@app.patch("/produtos/{nome}/baixar")
+def retiradaEstoque(nome: str, quantidade: int ):
+    produto = selectProduto(nome)
+    if not produto:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Produto '{nome}' não encontrado",
+        )
+    estoque_atual = produto[0][1]
+    if quantidade > estoque_atual:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Quantidade indisponível. Estoque atual: {estoque_atual}",
+        )
+    novo_estoque = estoque_atual - quantidade
+    atualizarEstoque(nome, novo_estoque)
+    return{
+            "mensagem": "produto alterado com sucesso",
+            "produto": nome,
+            "estoque": novo_estoque}
+
+
+@app.get("/itens")
+def obter_itens(paginacao: dict = Depends (parametro_paginacao)):
+    todos_os_itens = list(range(1, 101))
+    skip = paginacao["skip"]
+    limit = paginacao["limit"]
+
+    itens_paginados = todos_os_itens[skip : skip + limit]
+
+    return {
+        "total": len(todos_os_itens),
+        "skip": skip,
+        "limit": limit,
+        "itens": itens_paginados,
+    }
+```
+
+---
+
+## Ficheiro: `.\11-apis-web-fastapi\tratamento-erros-http\BD.py`
+
+```python
+import sqlite3
+
+con = sqlite3.connect("bancoSimulado")
+cur = con.cursor()
+
+def criandotabela():
+    cur.execute("CREATE TABLE IF NOT EXISTS estoque(nome, quantidade,preco)")
+
+def inserindoDados():
+    cur.execute("""INSERT INTO estoque VALUES ('Notebook',5,3500.0),('Mouse',20,80.00)""")
+    con.commit()
+
+def selectProduto(nome):
+    res = cur.execute("SELECT * FROM estoque WHERE nome = ?",(nome,))
+    return res.fetchall()
+    
+def atualizarEstoque(nome,quantidade):
+    cur.execute("""UPDATE estoque SET quantidade = ? WHERE nome = ?""", (quantidade,nome))
+
+atualizarEstoque("Notebook", 2)
+print(selectProduto("Notebook"))
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker, DeclarativeBase
+
+
+SQLALCHEMY_DATABASE_URL = "sqlite:///./biblioteca.db"
+
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL,
+    connect_args={"check_same_thread": False},
+)
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\models.py`
+
+```python
+from datetime import datetime
+from typing import Optional
+
+from app.database import Base
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import String,Column, ForeignKey, Integer, Table
+
+livro_autor = Table (
+    "livro_autor",
+    Base.metadata,
+    Column("livro_id", Integer, ForeignKey("livro.id"), primary_key=True),
+    Column("autor_id", Integer, ForeignKey("autor.id"), primary_key=True),
+)
+
+class Autor(Base):
+    __tablename__="autor"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str] = mapped_column(String(100), unique=True)
+    
+    livro: Mapped[list["Livro"]] = relationship(secondary=livro_autor, back_populates="autores")
+
+
+class Livro(Base):
+    __tablename__="livro"
+    id:Mapped[int] = mapped_column(primary_key=True)
+    titulo:Mapped[str] = mapped_column(String(120), unique=True)
+    copias_disponiveis:Mapped[int]
+    emprestimo: Mapped[list["Emprestimo"]] = relationship(back_populates="livro")
+    
+    autores: Mapped[list["Autor"]] = relationship(secondary=livro_autor, back_populates="livro")
+
+
+class Leitor(Base):
+    __tablename__="leitor"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    emprestimo: Mapped[list["Emprestimo"]] =  relationship(back_populates="leitor")
+
+class Emprestimo(Base):
+    __tablename__="emprestimo"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    livro_id: Mapped[int] = mapped_column(ForeignKey("livro.id"))
+    leitor_id: Mapped[int] = mapped_column(ForeignKey("leitor.id"))
+    emprestado_em: Mapped[datetime] = mapped_column(default=datetime.now)
+    devolvido_em: Mapped[Optional[datetime]] = mapped_column(default=None)
+
+    livro: Mapped["Livro"] =  relationship(back_populates="emprestimo")
+
+    leitor: Mapped["Leitor"] =  relationship(back_populates="emprestimo")
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\schemas.py`
+
+```python
+from pydantic import BaseModel,Field, ConfigDict
+from datetime import datetime
+
+
+class AutorCreate(BaseModel):
+    nome: str = Field(min_length=2, max_length=200)
+
+class AutorResponse(AutorCreate):
+    id: int 
+    model_config = ConfigDict(from_attributes=True)
+
+
+class LivroCreate(BaseModel):
+    titulo: str = Field(min_length=2, max_length=120)
+    copias_disponiveis: int = Field(ge=1)
+
+class LivroUpdate(BaseModel):
+    titulo: str | None = Field(default=None, min_length=2, max_length=120)
+    copias_disponiveis: int| None = Field(default=None, ge=0)
+
+class LivroResponse(BaseModel):
+    id: int
+    titulo: str
+    copias_disponiveis: int
+    autores: list[AutorResponse] = []
+    model_config = ConfigDict(from_attributes=True)
+
+class LeitorCreate(BaseModel):
+    nome: str = Field(min_length=2)
+    email: str = Field(min_length=5)
+
+class LeitorUpdate(BaseModel):
+    nome: str | None = Field(default=None, min_length=2)
+    email: str | None = Field(default=None, min_length=5)
+
+class LeitorResponse(LeitorCreate):
+    id: int
+    model_config = ConfigDict(from_attributes=True)
+
+class EmprestimoCreate(BaseModel):
+    livro_id: int = Field(gt=0)
+    leitor_id: int = Field(gt=0)
+
+class EmprestimoResponse(EmprestimoCreate):
+    emprestado_em: datetime
+    devolvido_em: datetime | None = None
+    model_config = ConfigDict(from_attributes=True)
+
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\service.py`
+
+```python
+from datetime import datetime
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session, selectinload
+from app.models import Autor, Leitor, Emprestimo,Livro
+from app.schemas import AutorCreate, LeitorCreate, LeitorUpdate, LivroCreate, LivroUpdate
+
+
+def criar_autor(db: Session, dados: AutorCreate) -> Autor:
+    autor = Autor(nome = dados.nome)
+    db.add(autor)
+    try:
+        db.commit()  
+        return autor
+    except Exception:
+        db.rollback()
+        raise ValueError("autor já cadastrado")
+
+
+def listar_autores(db: Session, skip: int = 0, limit:int = 10 ) -> list[Autor]:
+    query = select(Autor).order_by(Autor.nome).offset(skip).limit(limit)
+
+    return (list(db.scalars(query).all))
+
+def criar_livro(db: Session, dados: LivroCreate) -> Livro:
+    livro = Livro(**dados.model_dump())
+    db.add(livro)
+
+    try:
+        db.commit()
+        return livro
+    except IntegrityError:
+        db.rollback()
+        raise ValueError("livro já cadastrado")
+
+def listar_livros(db:Session, skip: int = 0, limit:int = 10, apenas_disponiveis : bool = False) -> list[Livro]:
+    query = select(Livro).options(selectinload(Livro.autores)).order_by(Livro.titulo).offset(skip).limit(limit)
+
+    if apenas_disponiveis:
+       query =  query.where(Livro.copias_disponiveis >0)
+
+    return list(db.scalars(query).all())
+
+def buscar_livro_por_id(db: Session, livro_id: int) -> Livro:
+    query = select(Livro).where(Livro.id == livro_id).options(selectinload(Livro.autores))
+
+    livro = db.scalar(query)
+
+    if livro is None:
+        raise ValueError(f"id do livro {livro_id} não encontrado")
+
+    return livro 
+
+def atualizar_livro(db:Session, livro_id, dados: LivroUpdate) -> Livro:
+    livro = buscar_livro_por_id(db,livro_id)
+    atualizar = dados.model_dump(exclude_unset=True)
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\__init__.py`
+
+```python
+
+```
+
+---
+
+## Ficheiro: `.\projeto-biblioteca-fastapi\app\routers\__init__.py`
+
+```python
+
+```
+
+---
+
+## Ficheiro: `.\projeto-final-api-flask\API.py`
 
 ```python
 from flask import Flask, jsonify, request
@@ -3447,7 +6183,7 @@ if __name__ == "__main__":
 
 ---
 
-## Ficheiro: `.\projeto\Cliente.py`
+## Ficheiro: `.\projeto-final-api-flask\Cliente.py`
 
 ```python
 class Cliente:
@@ -3460,7 +6196,7 @@ class Cliente:
 
 ---
 
-## Ficheiro: `.\projeto\DataBase.py`
+## Ficheiro: `.\projeto-final-api-flask\DataBase.py`
 
 ```python
 import sqlite3
@@ -3588,7 +6324,7 @@ class Database:
 
 ---
 
-## Ficheiro: `.\projeto\Pacote.py`
+## Ficheiro: `.\projeto-final-api-flask\Pacote.py`
 
 ```python
 from DataBase import Database
@@ -3613,7 +6349,7 @@ class Pacote:
 
 ---
 
-## Ficheiro: `.\projeto\Proposta.py`
+## Ficheiro: `.\projeto-final-api-flask\Proposta.py`
 
 ```python
 from enum import Enum
@@ -3674,7 +6410,7 @@ class Proposta:
 
 ---
 
-## Ficheiro: `.\projeto\requisicao.py`
+## Ficheiro: `.\projeto-final-api-flask\requisicao.py`
 
 ```python
 import requests
@@ -3729,7 +6465,7 @@ api.listar_propostas()
 
 ---
 
-## Ficheiro: `.\projeto\teste_proposta.py`
+## Ficheiro: `.\projeto-final-api-flask\teste_proposta.py`
 
 ```python
 import unittest
@@ -3781,7 +6517,7 @@ if __name__ == '__main__':
 
 ---
 
-## Ficheiro: `.\projeto\herdado\APIHerdada.py`
+## Ficheiro: `.\projeto-final-api-flask\herdado\APIHerdada.py`
 
 ```python
 from flask import Flask, jsonify, request
