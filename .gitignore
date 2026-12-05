@@ -1,3 +1,18 @@
+﻿# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Ambiente e editor
 .env
-.vscode\
+.vscode/
+.idea/
+
+# Bancos de dados e dados gerados localmente
+*.db
+*.sqlite3
+
+# Arquivos compactados
+*.zip
