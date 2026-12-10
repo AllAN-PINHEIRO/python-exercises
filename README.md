@@ -18,7 +18,7 @@ Repositório com exercícios e projetos do meu aprendizado em Python, do básico
 | `10-tipagem-e-pydantic` | Tipagem | anotações de tipo e validação de dados com Pydantic |
 | `11-apis-web-fastapi` | APIs web | FastAPI, SQLAlchemy (ORM), Pydantic e injeção de dependências |
 | `projeto-final-api-flask` | Projeto | API REST com Flask, SQLite e POO |
-| `projeto-biblioteca-fastapi` | Projeto | API de biblioteca com FastAPI e SQLAlchemy |
+| `projeto-biblioteca-fastapi` | Projeto | API de biblioteca com FastAPI, SQLAlchemy e pytest|
 
 A maioria dos módulos tem uma pasta `exercicios/` com a prática guiada e uma pasta `prova/` com a avaliação daquele tema.
 
