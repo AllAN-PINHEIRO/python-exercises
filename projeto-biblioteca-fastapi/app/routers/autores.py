@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from app.schemas import AutorResponse, AutorCreate
 from app.dependencies.dependencies import exigir_adm, parametros_paginacao
 from sqlalchemy.orm import Session
-from database import get_db
+from app.database import get_db
 from app.services.autores import criar_autor, listar_autor
 
 
